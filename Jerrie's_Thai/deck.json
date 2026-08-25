@@ -56266,6 +56266,132 @@
             "tags": [
                 "ai:enriched"
             ]
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- entirely / wholly / altogether<br>- at all / in the slightest",
+                "ทั้งสิ้น",
+                "táng-sîn",
+                "adverb",
+                "- <strong>Meaning 1 (entirely, every last one):</strong> Placed at the end of a clause to sweep everything just mentioned into a single statement — 'these are all X', 'every one of them is X'. It is emphatic and noticeably formal, at home in news writing, announcements and speeches. Very often the clause also carries ล้วน or ล้วนแต่ earlier on: ล้วนแต่...ทั้งสิ้น frames the whole set as being alike without exception.<br>- <strong>Meaning 2 (not at all):</strong> Under negation, ไม่...ทั้งสิ้น strengthens a denial to 'nothing whatsoever, not in the slightest'. It is the formal counterpart of ไม่...เลย and is what you hear in official denials and written statements rather than in everyday speech.",
+                "ทั้ง (all, entire) + สิ้น (to end, to be used up) — literally 'all of it, right to the last', which is why it lands at the end of the clause and sounds final and absolute. Register is the thing to remember: ทั้งสิ้น is the formal register of ทั้งหมด, so conversation uses ทั้งหมด or เลย while contracts, reports and news use ทั้งสิ้น. Recognising it matters more than producing it. Watch for the fixed frame ล้วนแต่ ... ทั้งสิ้น, which is very common in written Thai.",
+                "- ปัญหาเหล่านี้เกิดจากความประมาททั้งสิ้น<br>- สิ่งที่เขาพูดในที่ประชุมล้วนแต่เป็นความจริงทั้งสิ้น<br>- ผมไม่รู้เรื่องนี้ทั้งสิ้น<br>- เรื่องนี้ไม่เกี่ยวกับบริษัทของเราทั้งสิ้น",
+                "- These problems all arise from carelessness.<br>- Everything he said in the meeting was entirely true.<br>- I know nothing whatsoever about this.<br>- This matter has nothing to do with our company at all.",
+                "- <strong>ทั้งหมด (táng-mòt):</strong> the neutral, everyday word for the same idea; ทั้งสิ้น is its formal, more emphatic register and is far rarer in speech.<br>- <strong>เลย (ləəi):</strong> the colloquial negative intensifier — ไม่...เลย is what you actually say, while ไม่...ทั้งสิ้น is the formal, more absolute version of it.<br>- <strong>สิ้นเชิง (sîn-chəəng):</strong> shares สิ้น and also means 'utterly', but attaches with โดย to a verb of change or denial (ปฏิเสธโดยสิ้นเชิง) rather than totalling up a set of things.<br>- <strong>ทั้งปวง (táng-bpuuang):</strong> literary 'all, the whole lot', used with nouns in elevated or religious writing; ทั้งสิ้น is formal but far more usable.",
+                "N/A"
+            ],
+            "guid": "BpzU8m(f/w",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- a total of / all told<br>- the whole / the entire",
+                "ทั้งสิ้น",
+                "táng-sîn",
+                "determiner",
+                "- <strong>Meaning 1 (a total of, before an amount):</strong> Sits immediately before a number or sum and totals it up — รวมเป็นเงินทั้งสิ้น 500 บาท, มีทั้งสิ้น 120 คน. This is the form printed on receipts, invoices, official reports and news figures, normally after รวม.<br>- <strong>Meaning 2 (the entire, after a noun):</strong> Following a noun it marks that noun's whole extent — ทรัพย์สินทั้งสิ้น 'the entire estate'. This use is literary and legalistic; ordinary Thai puts ทั้งหมด there instead.",
+                "The pairing to memorise is รวมทั้งสิ้น / รวมเป็นเงินทั้งสิ้น — it is close to a fixed phrase and is where you will meet this word most often, since every Thai receipt and quotation prints it. Worth being able to read even though you would say รวมทั้งหมด out loud.",
+                "- ค่าใช้จ่ายในการเดินทางรวมเป็นเงินทั้งสิ้น 25,000 บาท<br>- ปีนี้มีผู้เข้าร่วมงานทั้งสิ้น 120 คน<br>- ทรัพย์สินทั้งสิ้นของเขาตกเป็นของลูก<br>- ผู้ที่เกี่ยวข้องทั้งสิ้นจะได้รับแจ้งภายในสัปดาห์นี้",
+                "- The travel expenses come to a total of 25,000 baht.<br>- This year there were a total of 120 people attending the event.<br>- His entire estate passed to his children.<br>- All concerned parties will be notified within this week.",
+                "- <strong>ทั้งหมด (táng-mòt):</strong> the spoken equivalent — รวมทั้งหมด 500 บาท is what you say, รวมทั้งสิ้น 500 บาท is what the receipt prints.<br>- <strong>รวม (ruuam):</strong> the verb 'to total, to add up' that ทั้งสิ้น normally attaches to; รวมทั้งสิ้น is the standard pairing rather than ทั้งสิ้น standing alone.<br>- <strong>สุทธิ (sùt-tí):</strong> 'net', appearing on the same invoice but naming a different figure — the amount after deductions, where ทั้งสิ้น names the full total.",
+                "N/A"
+            ],
+            "guid": "HZ9Mf~N-m`",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- masonry kitchen / concrete kitchen / built-from-cement kitchen",
+                "ครัวปูน",
+                "kruua-bpuun",
+                "noun",
+                "- <strong>Meaning 1 (a kitchen built of brick and cement):</strong> A kitchen whose counters and structure are laid up on site from brick and mortar and then tiled, rather than assembled from ready-made cabinet units. In Thai houses this is typically the real working kitchen — often outdoors, at the back, or in a separate room — because a cement surface takes the heat, oil and water of wok cooking, frying and grilling in a way fitted cabinetry does not. The word comes up when talking about house layout, renovation and building work; ก่อครัวปูน is 'to build one'.",
+                "ครัว (kitchen) + ปูน (cement, mortar, lime) — the compound names the kitchen by what it is made of, the same way ปูน names a wall or a floor. No dictionary lists the compound, but it is everyday builder's and homeowner's vocabulary and completely transparent from its parts. The cultural point worth remembering: many Thai homes have both a smart indoor kitchen for show and a ครัวปูน out back where the actual cooking happens.",
+                "- บ้านหลังนี้มีครัวปูนอยู่หลังบ้าน<br>- เราจะก่อครัวปูนไว้นอกบ้านสำหรับทำอาหารไทย<br>- ครัวปูนทำความสะอาดง่ายและทนความร้อนได้ดีกว่า",
+                "- This house has a masonry kitchen out the back.<br>- We're going to build a concrete kitchen outside for cooking Thai food.<br>- A masonry kitchen is easy to clean and stands up to heat better.",
+                "- <strong>ครัวไทย (kruua tai):</strong> named for the cooking done in it — wok, high heat, strong smells — not for what it is built from; a ครัวไทย is usually a ครัวปูน, but the two words classify the kitchen on different grounds.<br>- <strong>ครัวสำเร็จรูป (kruua sǎm-rèt-rûup):</strong> a prefabricated, modular kitchen bought as units and installed, which is the direct opposite of a ครัวปูน built on site out of brick and cement.<br>- <strong>ห้องครัว (hɔ̂ng kruua):</strong> the plain word for the kitchen as a room, with no implication about how it is built or what is cooked there.",
+                "ห้อง (hɔ̂ng) - when counted as a room; ครัว (kruua) also serves as its own classifier"
+            ],
+            "guid": "Cjt<>-RA<H",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to be hot and stuffy / sultry / muggy",
+                "อบอ้าว",
+                "òp-âao",
+                "stative verb",
+                "- <strong>Meaning 1 (oppressively hot and airless):</strong> Describes weather or an enclosed space where the heat sits still and there is no breeze — the sticky, suffocating heat before a rainstorm, or a shut-up room in the afternoon. It is not merely ร้อน (hot); it carries the sense of heat with no air moving through it, so it is often followed by a complaint about wanting a fan or an open window.",
+                "A compound of อบ (òp), to bake or steam something in an enclosed space, and อ้าว, a word for blazing heat. The image is literally of being baked in a closed oven, which is a good hook for remembering it. Everyday spoken register — very common in weather talk. Usual collocations: อากาศอบอ้าว (the air/weather is sultry), วันนี้อบอ้าวมาก, ห้องอบอ้าว. Note the falling tone on อ้าว.",
+                "- วันนี้อากาศอบอ้าวมาก ฝนคงจะตก<br>- ห้องนี้อบอ้าว เปิดหน้าต่างหน่อยได้ไหม<br>- ช่วงเดือนเมษายนกรุงเทพฯ อบอ้าวจนแทบทนไม่ไหว",
+                "- The weather is really muggy today, it will probably rain.<br>- This room is stuffy, could you open a window?<br>- Around April, Bangkok is so sweltering it is almost unbearable.",
+                "- <strong>ร้อน (rɔ́ɔn):</strong> the plain word for hot, with nothing said about airflow; อบอ้าว is specifically hot <strong>and</strong> airless.<br>- <strong>อบ (òp):</strong> the verb to bake or steam in a closed container — the literal action behind the compound, not used on its own for weather.<br>- <strong>อับ (àp):</strong> also about a lack of ventilation, but about staleness and smell rather than heat.",
+                "N/A"
+            ],
+            "guid": "H3#vYN3pd7",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to be musty / to smell stale<br>- to be stuffy and unventilated",
+                "เหม็นอับ",
+                "měn àp",
+                "stative verb",
+                "- <strong>Meaning 1 (musty smell):</strong> The smell of things shut away too long in damp air — clothes left in a closed wardrobe, a towel that never dried, food in a sealed box going off. Used of the thing that smells or of the smell itself: มีกลิ่นเหม็นอับ.<br>- <strong>Meaning 2 (stale, unaired space):</strong> Extended to a room or building that has been closed up with no air moving through it, so the whole place smells of its own staleness. The usual fix mentioned alongside it is opening things up to let air out.",
+                "Transparent compound: เหม็น (měn), to stink or smell bad, plus อับ (àp), stuffy or unventilated. So literally to stink from being closed in — which is exactly the meaning. Everyday spoken register, and a common complaint about the rainy season, when laundry will not dry. Frequent collocations: กลิ่นเหม็นอับ (a musty smell), เสื้อผ้าเหม็นอับ, ห้องเหม็นอับ. Note the rising tone on เหม็น and the low tone on อับ.",
+                "- เสื้อผ้าตากไม่แห้ง เลยเหม็นอับ<br>- ผ้าเช็ดตัวผืนนี้เหม็นอับ ต้องซักใหม่<br>- ห้องนี้เหม็นอับจริง ๆ ต้องเปิดทิ้งไว้ให้อากาศระบายออก<br>- บ้านที่ปิดไว้นานหลายเดือนมักจะเหม็นอับ",
+                "- The clothes did not dry properly, so they smell musty.<br>- This towel smells musty, it needs to be washed again.<br>- This room really is stale, it needs to be left open so the air can circulate.<br>- A house that has been shut up for months usually smells musty.",
+                "- <strong>เหม็นสาบ (měn sàap):</strong> a rank animal or body smell, like unwashed hair or a wet dog, rather than the damp closed-in smell of เหม็นอับ.<br>- <strong>เหม็น (měn):</strong> the general word for stinking, with no indication of what kind of bad smell.<br>- <strong>เหม็นชื้น (měn chʉ́ʉn):</strong> emphasises the dampness itself; เหม็นอับ emphasises the lack of ventilation.<br>- <strong>อบอ้าว (òp-âao):</strong> also about closed-in air, but about heat, not smell.",
+                "N/A"
+            ],
+            "guid": "Kl}RdZ$Q@,",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to collapse / to fall down / to cave in<br>- to break / to destroy / to demolish<br>- to fail / to fall apart",
+                "พัง",
+                "pang",
+                "action verb",
+                "- <strong>Meaning 1 (collapse, intransitive):</strong> Something structural gives way and comes down — a wall, a bridge, a riverbank, a building. The subject is the thing that falls; no agent is mentioned.<br>- <strong>Meaning 2 (break or demolish, transitive):</strong> With an object, to smash or tear something down deliberately or by force: พังประตู (break down the door), พังกำแพง (knock down the wall). Often paired with a preceding verb of force, as in ทุบพัง.<br>- <strong>Meaning 3 (fall apart, of plans or ventures):</strong> Figuratively, a plan, business, or relationship falls through and is finished. Colloquial and quite blunt.",
+                "One of the most useful everyday verbs in Thai, because it covers everything from a wall coming down to a plan going to pieces. Common compounds: พังทลาย (to collapse utterly, of landslides and dams), ปรักหักพัง (in ruins, of old buildings), ผุพัง (rotted and crumbling). In the transitive sense it very often follows another verb that says how: ทุบพัง (smash down), ชนพัง (crash into and break). Mid tone throughout — a single unmarked syllable.",
+                "- ฝนตกหนักจนกำแพงพัง<br>- สะพานเก่าพังลงมาเมื่อคืน<br>- ตำรวจพังประตูเข้าไปในบ้าน<br>- เขาโกรธมากจนพังโต๊ะ<br>- ธุรกิจของเขาพังเพราะไม่มีเงินทุน<br>- แผนทั้งหมดพังตั้งแต่วันแรก",
+                "- It rained so heavily that the wall collapsed.<br>- The old bridge came down last night.<br>- The police broke down the door and went into the house.<br>- He was so angry that he smashed the table.<br>- His business collapsed because there was no capital.<br>- The whole plan fell apart from the very first day.",
+                "- <strong>ทลาย (tá-laai):</strong> collapse on a large scale, of landslides and dams; พัง is the ordinary everyday word.<br>- <strong>ทำลาย (tam-laai):</strong> to destroy deliberately and completely, more formal and always transitive; พังประตู is forcing a door open, ทำลายประตู is wrecking it.<br>- <strong>หัก (hàk):</strong> to snap or break in two, of long rigid things like sticks and bones.<br>- <strong>แตก (dtɛ̀ɛk):</strong> to shatter or crack, of brittle things like glass and eggs.",
+                "N/A"
+            ],
+            "guid": "EMB][VV>9!",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to be broken / out of order<br>- to be wrecked / ruined",
+                "พัง",
+                "pang",
+                "stative verb",
+                "- <strong>Meaning 1 (broken, not working):</strong> The everyday way to say a device or vehicle is broken and will not work — รถพัง, มือถือพัง, แอร์พัง. It describes the resulting state, not the moment of breaking, so it is what you say when something is already unusable.<br>- <strong>Meaning 2 (wrecked, in a bad state):</strong> Extended colloquially to anything in a ruined condition, including a person's health, mood, or looks after a rough time: หน้าพัง (my face is a wreck), ชีวิตพัง (my life is ruined). Casual and often self-deprecating or joking.",
+                "In this stative use it behaves like any Thai stative verb: no verb to be, and it can be modified directly — พังมาก (completely broken), พังแล้ว (it is broken now). Very common with แล้ว, since the point is usually that something has just reached the broken state. Slightly blunter and more colloquial than เสีย for a machine; พัง suggests properly wrecked rather than merely faulty. Mid tone.",
+                "- รถของฉันพัง ต้องเอาไปซ่อม<br>- มือถือพังแล้ว เปิดไม่ติดเลย<br>- แอร์ในห้องพังมาสองวันแล้ว<br>- นอนไม่พอมาทั้งอาทิตย์ หน้าพังเลย<br>- ถ้าสอบไม่ผ่าน ชีวิตพังแน่",
+                "- My car is broken, I have to take it in to be repaired.<br>- My phone is broken, it will not even turn on.<br>- The air conditioner in the room has been broken for two days now.<br>- I have not slept enough all week, my face is a wreck.<br>- If I do not pass the exam, my life is ruined.",
+                "- <strong>เสีย (sǐa):</strong> the neutral word for out of order or spoiled; พัง is stronger and more colloquial, suggesting properly wrecked rather than just faulty.<br>- <strong>ชำรุด (cham-rút):</strong> damaged or defective, formal and written, used on signs and in documents.<br>- <strong>แตก (dtɛ̀ɛk):</strong> broken as in cracked or shattered, about the physical break rather than the loss of function.",
+                "N/A"
+            ],
+            "guid": "r*wjZYa,6z",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
         }
     ],
     "reviewLimit": null,
