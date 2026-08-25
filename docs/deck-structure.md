@@ -20,7 +20,7 @@ Jerrie's_Thai/
 json.dump(deck, f, ensure_ascii=False, indent=4, sort_keys=True)
 ```
 
-`media/` is empty and `media_files` is `[]`. If audio is ever added, both must be updated together.
+`media/` is empty and `media_files` is `[]` — and both stay that way even though the cards now speak. The deck's audio is Anki's built-in TTS (§5.2), which the device synthesises at review time and never writes to disk. If *recorded* audio is ever added, `media/` and `media_files` must be updated together.
 
 ## 2. Object model
 
@@ -30,7 +30,7 @@ Every object carries a `__type__` discriminator. The nesting is:
 Deck
 ├── deck_configurations: [ DeckConfig ]        (1 entry)
 ├── note_models:         [ NoteModel ]         (1 entry)
-├── notes:               [ Note ]              (2,788 entries)
+├── notes:               [ Note ]              (2,795 entries)
 └── children:            [ Deck ]              (empty — flat deck, no subdecks)
 ```
 
@@ -77,7 +77,12 @@ One config named `"Default"`. Scheduling settings, not content — **tooling sho
 - **Reviews**: 200/day, max interval 36,500 days, `ease4` 1.3, `hardFactor` 1.2
 - **Lapses**: relearn step `[10.0]`, leech threshold **8** lapses, `leechAction: 1` (tag only, do not suspend), `mult: 0.0`
 - **Retention**: `desiredRetention: 0.9`, `sm2Retention: 0.9`
+- **Audio**: `autoplay: false` since 2026-08-25 — the TTS on each answer plays when you tap the replay button, not on reveal. `replayq: true`. This is the only lever for that behaviour; there is no template-side way to suppress autoplay, because Anki collects a side's AV tags when it renders them.
 - **`maxTaken`**: 60s
+
+`easyDaysPercentages` holds seven `1.0` values, meaning no adjustment on any day of the week. Anki wrote them itself the first time the deck options screen was saved; before that the array was empty. The two states are equivalent — don't read a change there as a scheduling edit.
+
+**The preset is named "Default"**, so any other deck in the collection sitting on it shares every setting above, `autoplay` included.
 
 **The deck is on SM-2, not FSRS.** `fsrsWeights`, `fsrsParams5`, and `fsrsParams6` are all empty arrays. `desiredRetention: 0.9` is present but inert without FSRS parameters — don't read it as evidence FSRS is enabled.
 
@@ -121,7 +126,7 @@ Two templates, so each note generates **two cards**:
 
 Both answers render the same block sequence, each block wrapped in a `{{#field}}…{{/field}}` conditional so empty fields vanish:
 
-1. Word line — Thai, `word_phonetic`, English, `form` (order differs by template: each leads with the side you were just asked to recall)
+1. Word line — Thai, the TTS replay button, `word_phonetic`, English, `form` (order differs by template: each leads with the side you were just asked to recall)
 2. **Classifier** — `classifier`, one line, hidden when the field is empty
 3. **Example sentences** — `sentence_tha`, then `sentence_eng` as a dimmed gloss (requires *both* fields non-empty)
 4. `context_usage`, `notes` and `near_synonyms`, each inside its own `<details>` element, collapsed by default
@@ -129,6 +134,14 @@ Both answers render the same block sequence, each block wrapped in a `{{#field}}
 Blocks 1–3 are the review surface; block 4 is reference material one click away. `<details>` is native HTML, needs no JavaScript, and resets to closed on every card. Before 2026-08-25 all three reference fields rendered in full on every answer — an average of 2,200 characters per card.
 
 **`classifier` (ord 9) is rendered as of 2026-08-25.** It had been stored on every note and displayed by neither template. Its `{{#classifier}}` conditional tests for emptiness, which is why the field's old `"N/A"` sentinel was cleared deck-wide in the same pass — see [`notes.md`](notes.md) §6.
+
+**The answers speak; the questions are silent.** Both `afmt` carry `{{tts th_TH:word_tha}}` inside a `<div class="say">`, directly beneath `{{word_tha}}`, added 2026-08-25. Neither `qfmt` does, and that is deliberate: on `Thai -> Eng` the Thai word *is* the prompt, so speaking it there would read the tone marks aloud before you had tried to read them yourself. Placing the button above `word_phonetic` is the same idea — you hear the word, then read the romanisation as confirmation rather than as a spoiler.
+
+The tag names the bare region code `th_TH` rather than a specific voice, so it resolves against whatever Thai voice the device has; pinning a voice name silences the card everywhere that voice is absent. iOS and Android each supply one once the language is installed. A Linux desktop needs `speech-dispatcher` and `espeak-ng`, and Anki enumerates voices only at process start, so it must be restarted after installing them — even then espeak-ng's Thai is rule-based and close to unusable for pronunciation practice.
+
+`sentence_tha` is deliberately not spoken. Its items open with a literal `- ` that Anki does not strip before synthesis, and a single note can hold eleven of them, which would be read as one unbroken utterance. Revisit only if the pseudo-bullet convention changes.
+
+Adding the tag did not touch `req`: Anki derives card-existence rules from front templates alone (§5.3).
 
 `bqfmt` is `{{word_eng}}` on both templates (browser display); `bafmt` is empty.
 
@@ -146,6 +159,12 @@ Anki's generated card-existence rules: card 0 exists if either of fields 0/3 is 
 **The CSS names no colours.** That is deliberate: Anki supplies the foreground and background per theme, and the previous stylesheet hard-coded `color: black` and `background-color: white`, which forced the card back to white inside the app's dark chrome on AnkiDroid and AnkiMobile. Muted elements are set with `opacity` against the inherited text colour, and the rule above each `<details>` is a `border-top: 1px solid` with no colour, inheriting `currentColor`. Both themes resolve from one set of rules, with no `.nightMode` overrides.
 
 Thai script gets its own rule — `.thai`, 26px on 2.05 line-height (40px for the headword), over a font stack of Noto Sans Thai / IBM Plex Sans Thai / Leelawadee UI / Thonburi / Sarabun. Thai stacks tone marks above the consonant and hangs vowels below, so at Arial's 16px and default leading the marks collide between rows — and the tone mark is the part you are reading the word for.
+
+**Type sizes are `clamp()`, not fixed pixels.** Five rules — `.card`, `.eng`, `.phon`, `.thai` and `.thai.big` — are written `clamp(min, vw, max)` with the max set to the desktop size, so a wide window is unchanged while a phone scales down: on a 390px iPhone the headword resolves to roughly 31px instead of 40, and the Thai sentences to 22 instead of 26. This went in on 2026-08-25, after the fixed sizes turned out to be oversized on iOS — which is where the deck is actually reviewed, so that is the size that matters.
+
+`.form`, `.cls`, `h4` and `summary` keep fixed 13–15px on purpose; they already sit at the floor of comfortable reading and have nothing to give. `.thai` keeps its 2.05 line-height at every size for the same reason the rule exists — crowded tone marks are worse at small sizes, not better.
+
+`.say { margin-top: .4em; }` is the only rule for the TTS button; it just keeps the button off the bottom of the Thai word. `.prompt` is already centred and the stylesheet still names no colours, so the button inherits the theme like everything else.
 
 The dead `#hint` show/hide widget was removed in the same pass; `<details>` now does the job it was written for.
 

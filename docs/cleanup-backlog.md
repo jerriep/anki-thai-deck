@@ -8,7 +8,9 @@ Findings from the 2026-08-25 analysis (2,788 notes). Counts are from that snapsh
 
 ## Items
 
-**Item numbers are stable.** A resolved item keeps its number and says so in its heading, rather than being deleted or renumbered — other documents cite these numbers. Items 2 and 6 are done; 1, 3, 4, 5, 7, 8 and 9 are open.
+**Item numbers are stable.** A resolved item keeps its number and says so in its heading, rather than being deleted or renumbered — other documents cite these numbers. Items 2 and 6 are done, item 9 is closed as *will not fix*; 1, 3, 4, 5, 7 and 8 are open.
+
+An item marked **will not fix** is a decision, not an oversight. Do not offer it as the next piece of work.
 
 ### 1. Romanisation drifts between fields
 
@@ -86,15 +88,17 @@ One note per word per grammatical role is the design (see [`notes.md`](notes.md)
 
 **Status:** open, not started — small and self-contained.
 
-### 9. Stray `<br>` separators
+### 9. Stray `<br>` separators — closed 2026-08-25, will not fix
 
-304 notes carry a leading, trailing, or doubled `<br>`, which renders as a blank line on the card and produces an empty pseudo-bullet for any parser splitting on `<br>`. Concentrated in `near_synonyms` (284), then `notes` (10), `context_usage` (9), `word_eng` (1).
+**Do not re-propose this.** It was investigated on 2026-08-25 and Jerrie's decision was to leave it alone. The entry below originally called the pass "purely mechanical, no judgement needed"; that was wrong, and reading it as a to-do is what caused it to be raised a second time.
 
-The one in `word_eng` is `ตรงไหน`, whose value ends `…<br>` and so has a second, empty bullet. It is the only note in the deck that violates the stricter reading of invariant 5.
+304 fields across 294 notes carry a leading, trailing, or doubled `<br>` — `near_synonyms` (284), `notes` (10), `context_usage` (9), `word_eng` (1). But **303 of the 304 are deliberate paragraph breaks, not defects.** A doubled `<br>` is how the original generation put a blank line between two prose paragraphs, or between one synonym entry and the next. Collapsing them jams the paragraphs together — `พระจันทร์` and `จมูก` use the gap to separate an explanation from a list of collocations, and closing it makes the card worse, not better.
 
-**Fix:** strip leading/trailing `<br>` and collapse `<br><br>` to `<br>`. Purely mechanical, no judgement needed — the best first cleanup task in this file.
+The shapes, if this is ever revisited: in `near_synonyms`, 147 put the gap before a new entry and 137 mid-explanation, with 125 notes consistent and 159 mixing single and double spacing. In `context_usage`, 3 before a new bullet and 6 mid-prose. The split that would actually matter is "blank line before a new entry" (arguably close it) versus "blank line between paragraphs" (keep it) — which cuts across all three fields, so no field-scoped find-and-replace can express it. That is the judgement call that stopped the pass.
 
-**Status:** open, not started. Detected by `add_notes.py --validate`; new cards are blocked from introducing it.
+The one genuine defect is `ตรงไหน`, whose `word_eng` ends `…<br>` and so has a second, empty bullet — the only note in the deck violating the stricter reading of invariant 5. It was fixed once and the change was discarded along with the rest of the pass; **it is still present.** Left as-is deliberately.
+
+**Consequence for tooling:** `add_notes.py --validate` reports these 305 violations on every run and will keep doing so. That is expected output, not a regression — the deck's only remaining validator noise. New cards are still blocked from introducing stray `<br>`, which is the right behaviour for anything authored from here on.
 
 ## Not defects
 

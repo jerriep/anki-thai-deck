@@ -7,12 +7,20 @@
         {
             "__type__": "DeckConfig",
             "answerAction": 0,
-            "autoplay": true,
+            "autoplay": false,
             "buryInterdayLearning": false,
             "crowdanki_uuid": "50a308ce-f9b8-11f0-903d-841b77e4b195",
             "desiredRetention": 0.9,
             "dyn": false,
-            "easyDaysPercentages": [],
+            "easyDaysPercentages": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
             "fsrsParams5": [],
             "fsrsParams6": [],
             "fsrsWeights": [],
@@ -85,7 +93,7 @@
         {
             "__type__": "NoteModel",
             "crowdanki_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
-            "css": "/* Anki supplies the foreground and background colours per theme.\n   Naming them here is what broke night mode — so we name none. */\n.card {\n  font-family: Arial, Helvetica, sans-serif;\n  font-size: 17px;\n  line-height: 1.55;\n  text-align: left;\n  max-width: 40em;\n  margin: 0 auto;\n  padding: 1em;\n}\n\n/* --- the prompt block --- */\n.prompt { text-align: center; margin-bottom: 1.4em; }\n.eng    { font-size: 20px; }\n.phon   { font-size: 18px; opacity: .7; }\n.form   { font-size: 13px; letter-spacing: .06em; text-transform: uppercase;\n          opacity: .5; margin-top: .5em; }\n.cls    { font-size: 15px; opacity: .7; text-align: center;\n          margin: -.9em 0 1.5em; }\n\n/* --- Thai gets its own face, size and leading --- */\n.thai {\n  font-family: \"Noto Sans Thai\", \"IBM Plex Sans Thai\", \"Leelawadee UI\",\n               \"Thonburi\", \"Sarabun\", sans-serif;\n  font-size: 26px;\n  line-height: 2.05;\n}\n.thai.big { font-size: 40px; line-height: 1.5; }\n\n.gloss { margin-top: .9em; opacity: .72; }\n\nh4 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase;\n     opacity: .5; font-weight: 600; margin: 1.7em 0 .5em; }\n\n/* --- reference material, collapsed --- */\ndetails { margin: .5em 0; }\nsummary { cursor: pointer; font-size: 13px; letter-spacing: .05em;\n          text-transform: uppercase; padding: .55em 0;\n          border-top: 1px solid; opacity: .5; }\n.ref    { padding: .5em 0 .8em; }",
+            "css": "/* Anki supplies the foreground and background colours per theme.\n     Naming them here is what broke night mode — so we name none. */\n  .card {\n    font-family: Arial, Helvetica, sans-serif;\n    font-size: clamp(15px, 4.1vw, 17px);\n    line-height: 1.55;\n    text-align: left;\n    max-width: 40em;\n    margin: 0 auto;\n    padding: 1em;\n  }\n\n  /* --- the prompt block --- */\n  .prompt { text-align: center; margin-bottom: 1.4em; }\n  .eng    { font-size: clamp(17px, 4.4vw, 20px); }\n  .phon   { font-size: clamp(15px, 4vw, 18px); opacity: .7; }\n  .say    { margin-top: .4em; }\n  .form   { font-size: 13px; letter-spacing: .06em; text-transform: uppercase;\n            opacity: .5; margin-top: .5em; }\n  .cls    { font-size: 15px; opacity: .7; text-align: center;\n            margin: -.9em 0 1.5em; }\n\n  /* --- Thai gets its own face, size and leading --- */\n  .thai {\n    font-family: \"Noto Sans Thai\", \"IBM Plex Sans Thai\", \"Leelawadee UI\",\n                 \"Thonburi\", \"Sarabun\", sans-serif;\n    font-size: clamp(21px, 5.6vw, 26px);\n    line-height: 2.05;\n  }\n  .thai.big { font-size: clamp(29px, 8vw, 40px); line-height: 1.5; }\n\n  .gloss { margin-top: .9em; opacity: .72; }\n\n  h4 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase;\n       opacity: .5; font-weight: 600; margin: 1.7em 0 .5em; }\n\n  /* --- reference material, collapsed --- */\n  details { margin: .5em 0; }\n  summary { cursor: pointer; font-size: 13px; letter-spacing: .05em;\n            text-transform: uppercase; padding: .55em 0;\n            border-top: 1px solid; opacity: .5; }\n  .ref    { padding: .5em 0 .8em; }",
             "flds": [
                 {
                     "collapsed": false,
@@ -270,7 +278,7 @@
             "tags": [],
             "tmpls": [
                 {
-                    "afmt": "<div class=\"prompt\">\n  <div class=\"eng\">{{word_eng}}</div>\n  <div class=\"thai big\">{{word_tha}}</div>\n  {{#word_phonetic}}<div class=\"phon\">{{word_phonetic}}</div>{{/word_phonetic}}\n  <div class=\"form\">{{form}}</div>\n</div>\n\n{{#classifier}}<div class=\"cls\">Classifier: {{classifier}}</div>{{/classifier}}\n\n{{#sentence_tha}}{{#sentence_eng}}\n<h4>Example sentences</h4>\n<div class=\"thai\">{{sentence_tha}}</div>\n<div class=\"gloss\">{{sentence_eng}}</div>\n{{/sentence_eng}}{{/sentence_tha}}\n\n{{#context_usage}}<details><summary>Context &amp; usage</summary><div class=\"ref\">{{context_usage}}</div></details>{{/context_usage}}\n{{#notes}}<details><summary>Notes</summary><div class=\"ref\">{{notes}}</div></details>{{/notes}}\n{{#near_synonyms}}<details><summary>Near synonyms</summary><div class=\"ref\">{{near_synonyms}}</div></details>{{/near_synonyms}}",
+                    "afmt": "<div class=\"prompt\">\n  <div class=\"eng\">{{word_eng}}</div>\n  <div class=\"thai big\">{{word_tha}}</div>\n  <div class=\"say\">{{tts th_TH:word_tha}}</div>\n  {{#word_phonetic}}<div class=\"phon\">{{word_phonetic}}</div>{{/word_phonetic}}\n  <div class=\"form\">{{form}}</div>\n</div>\n\n{{#classifier}}<div class=\"cls\">Classifier: {{classifier}}</div>{{/classifier}}\n\n{{#sentence_tha}}{{#sentence_eng}}\n<h4>Example sentences</h4>\n<div class=\"thai\">{{sentence_tha}}</div>\n<div class=\"gloss\">{{sentence_eng}}</div>\n{{/sentence_eng}}{{/sentence_tha}}\n\n{{#context_usage}}<details><summary>Context &amp; usage</summary><div class=\"ref\">{{context_usage}}</div></details>{{/context_usage}}\n{{#notes}}<details><summary>Notes</summary><div class=\"ref\">{{notes}}</div></details>{{/notes}}\n{{#near_synonyms}}<details><summary>Near synonyms</summary><div class=\"ref\">{{near_synonyms}}</div></details>{{/near_synonyms}}",
                     "bafmt": "",
                     "bfont": "",
                     "bqfmt": "{{word_eng}}",
@@ -282,7 +290,7 @@
                     "qfmt": "<div class=\"prompt\">\n  <div class=\"eng\">{{word_eng}}</div>\n  <div class=\"form\">{{form}}</div>\n</div>\n"
                 },
                 {
-                    "afmt": "<div class=\"prompt\">\n  <div class=\"thai big\">{{word_tha}}</div>\n  {{#word_phonetic}}<div class=\"phon\">{{word_phonetic}}</div>{{/word_phonetic}}\n  <div class=\"eng\">{{word_eng}}</div>\n  <div class=\"form\">{{form}}</div>\n</div>\n\n{{#classifier}}<div class=\"cls\">Classifier: {{classifier}}</div>{{/classifier}}\n\n{{#sentence_tha}}{{#sentence_eng}}\n<h4>Example sentences</h4>\n<div class=\"thai\">{{sentence_tha}}</div>\n<div class=\"gloss\">{{sentence_eng}}</div>\n{{/sentence_eng}}{{/sentence_tha}}\n\n{{#context_usage}}<details><summary>Context &amp; usage</summary><div class=\"ref\">{{context_usage}}</div></details>{{/context_usage}}\n{{#notes}}<details><summary>Notes</summary><div class=\"ref\">{{notes}}</div></details>{{/notes}}\n{{#near_synonyms}}<details><summary>Near synonyms</summary><div class=\"ref\">{{near_synonyms}}</div></details>{{/near_synonyms}}",
+                    "afmt": "<div class=\"prompt\">\n  <div class=\"thai big\">{{word_tha}}</div>\n  <div class=\"say\">{{tts th_TH:word_tha}}</div>\n  {{#word_phonetic}}<div class=\"phon\">{{word_phonetic}}</div>{{/word_phonetic}}\n  <div class=\"eng\">{{word_eng}}</div>\n  <div class=\"form\">{{form}}</div>\n</div>\n\n{{#classifier}}<div class=\"cls\">Classifier: {{classifier}}</div>{{/classifier}}\n\n{{#sentence_tha}}{{#sentence_eng}}\n<h4>Example sentences</h4>\n<div class=\"thai\">{{sentence_tha}}</div>\n<div class=\"gloss\">{{sentence_eng}}</div>\n{{/sentence_eng}}{{/sentence_tha}}\n\n{{#context_usage}}<details><summary>Context &amp; usage</summary><div class=\"ref\">{{context_usage}}</div></details>{{/context_usage}}\n{{#notes}}<details><summary>Notes</summary><div class=\"ref\">{{notes}}</div></details>{{/notes}}\n{{#near_synonyms}}<details><summary>Near synonyms</summary><div class=\"ref\">{{near_synonyms}}</div></details>{{/near_synonyms}}",
                     "bafmt": "",
                     "bfont": "",
                     "bqfmt": "{{word_eng}}",
