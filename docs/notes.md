@@ -15,7 +15,7 @@ Written from the export of 2026-08-25 (2,788 notes). Counts are a snapshot; the 
   "fields": [ /* exactly 10 strings, in the ordinal order below */ ],
   "guid": "dPc9/.rg?;",
   "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
-  "tags": ["ai:enriched"]
+  "tags": []
 }
 ```
 
@@ -44,15 +44,7 @@ A blank-guid incident in Feb 2026 put 571 notes one import away from collapsing 
 
 ### 1.2 `tags`
 
-| Tag | Count | Meaning |
-|---|---|---|
-| `ai:enriched` | 2,788 (all) | fields were generated/expanded by an LLM pass |
-| `leech` | 197 | Anki-managed; hit the 8-lapse leech threshold |
-| `school` | 9 | manual; vocabulary from formal lessons |
-
-`leech` is written by Anki's scheduler. Preserve it untouched; never add or remove it.
-
-`ai:` is the established namespace for provenance tags. New provenance tags should follow it (`ai:reviewed`, `ai:needs-check`, …).
+Every note carries a `tags` array. **Do not add, remove, or change a tag unless the user explicitly asks.** Some tags are Anki's own scheduling state, some are the user's bookkeeping; either way they are not content and tooling has no business writing them. New notes are created with no tags.
 
 ## 2. What one note represents
 
@@ -115,9 +107,11 @@ Senses per note: 1–9, most commonly 2. 547 notes have a single sense.
 
 > **`word_tha` is not a unique key, by design** — one word, several roles, several notes (§2). 2,172 distinct words across 2,788 notes; 559 words have more than one. `ถูก`, `รอบ`, `ราว`, and `เสีย` each appear 4×, split by `form`. **Never auto-deduplicate on `word_tha`.** The working key is `(word_tha, form)`, and even that repeats 5 times deck-wide — those five are tracked in [`cleanup-backlog.md`](cleanup-backlog.md). Any merge needs human review.
 
-**`word_phonetic` (2)** — romanisation in a Paiboon-style scheme: `dt` for ต, `bp` for ป, `ɔ`/`ʉ`/`ɛ` for vowels, combining tone diacritics (`nǔea`, `dtɔ̀ɔ dtâan`, `mʉ̌ʉan gan`), syllables joined by `-` within a word and by spaces between words. 2,484 of 2,788 carry at least one tone diacritic; the rest are genuinely mid-tone throughout. No markup.
+**`word_phonetic` (2)** — romanisation in a Paiboon-style scheme: `dt` for ต, `bp` for ป, `ɔ`/`ʉ`/`ɛ` for vowels, combining tone diacritics (`nǔea`, `dtɔ̀ɔ dtâan`, `mʉ̌ʉan gan`), syllables joined by `-` within a word and by spaces between words. 2,412 of 2,788 carry at least one tone diacritic. No markup.
 
-This field is the **reference scheme** for the deck, but it was never specified anywhere — the consistency is emergent, a habit of the generator rather than a rule it was given. That is why romanisations embedded in `classifier` and `near_synonyms` prose drift from it. See [`cleanup-backlog.md`](cleanup-backlog.md).
+The scheme was never specified to the generator, and it shows: **this field is not internally consistent.** 154 of the 2,172 distinct words carry two different romanisations across their notes — `เหนือ` is both `nǔea` and `nʉ̌a`, `ขับรถ` is both `khàp rót` and `kʰàp rót`, `เสมอ` is both `sà-mǒe` and `sà-mə̌ə`. Paiboon competes with RTGS-style spellings (740 notes use `kh`/`ph`/`th`, 1,036 use Paiboon markers, 227 mix both) and hyphenation varies (`tháng mòt` vs `tháng-mòt`).
+
+**Paiboon is the target for new cards** — it is the dominant intent and English Wiktionary supplies it directly. But do not treat any existing value as authoritative. See [`cleanup-backlog.md`](cleanup-backlog.md).
 
 **`form` (3)** — a single lowercase word-class label. The vocabulary is not ad hoc: it comes from a fixed enumeration the generator was given, plus an "other" escape hatch for anything that did not fit.
 
@@ -193,7 +187,7 @@ For any tooling that modifies `deck.json`:
 - **Write with `indent=4, sort_keys=True, ensure_ascii=False`** — CrowdAnki's format. Anything else turns every commit into an unreviewable whole-file diff. `ensure_ascii=False` matters: the file stores Thai script and diacritics as literal UTF-8, not `\uXXXX` escapes.
 - **Never write a note without a `guid`**, and never regenerate an existing one (§1.1).
 - **Never reorder, insert, or delete fields** in the note model without migrating every note's `fields` array in the same operation.
-- **Never touch** the `leech` tag or anything under `deck_configurations` — that is Anki's scheduling state, not content.
+- **Never add, remove, or change a note's `tags`** unless the user explicitly asks (§1.2), and never touch anything under `deck_configurations` — that is Anki's scheduling state, not content.
 - **Never auto-deduplicate on `word_tha`** — one word in several grammatical roles is several notes, intentionally (§2, §6).
 - **Keep one note to one role.** Never merge two `form` values into a single note, and never split the senses of a single role across notes (§2).
 - **Keep the bullet convention** (`"- "` items joined by `<br>`) and the `<br>`/`<strong>`-only markup restriction.

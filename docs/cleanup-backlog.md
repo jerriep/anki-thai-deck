@@ -12,11 +12,13 @@ Findings from the 2026-08-25 analysis (2,788 notes). Counts are from that snapsh
 
 `word_phonetic` is internally consistent, but romanisations embedded in prose inside `classifier` and `near_synonyms` drift from that scheme: `ตัว` appears as both `dtuua` and `tua`; tone marks are sometimes dropped (`tɔɔn` vs `tɔ̀ɔ`).
 
-**Cause:** the generation prompt asked only for "phonetic pronunciation with tone marks" and never named a scheme. `word_phonetic`'s consistency is a habit of the generator, not a constraint it was given, and the prose fields drifted freely.
+**Worse than first recorded.** `word_phonetic` is *not* internally consistent either: 154 of the 2,172 distinct words carry two different romanisations across their notes (`เหนือ` as both `nǔea` and `nʉ̌a`, `ขับรถ` as both `khàp rót` and `kʰàp rót`). Paiboon competes with RTGS-style spellings — 1,036 notes carry Paiboon markers, 740 carry `kh`/`ph`/`th`, 227 carry both — and hyphenation varies independently.
 
-**Fix:** normalise embedded romanisations to the `word_phonetic` scheme (Paiboon-style, see [`notes.md`](notes.md) §6). Mechanical where the same word already appears in some note's `word_phonetic`; needs judgement otherwise. Any future generation should state the scheme explicitly.
+**Cause:** the generation prompt asked only for "phonetic pronunciation with tone marks" and never named a scheme.
 
-**Status:** open, not started.
+**Fix:** settle on Paiboon (English Wiktionary supplies it per word), normalise `word_phonetic` first, then the romanisations embedded in `classifier` and `near_synonyms` prose. The 154 conflicting words are the obvious starting set. Needs a source per word, so not purely mechanical.
+
+**Status:** open, not started — larger than it looked. New cards written by the `add-vocab-card` skill already use Paiboon.
 
 ### 2. `classifier` `"N/A"` sentinel
 
@@ -79,6 +81,16 @@ One note per word per grammatical role is the design (see [`notes.md`](notes.md)
 **Fix:** review each pair by hand. They may be true duplicates to merge, two senses that should have been one note, or a role that was mislabelled. **Do not merge automatically** — merging destroys one note's review history.
 
 **Status:** open, not started — small and self-contained.
+
+### 9. Stray `<br>` separators
+
+304 notes carry a leading, trailing, or doubled `<br>`, which renders as a blank line on the card and produces an empty pseudo-bullet for any parser splitting on `<br>`. Concentrated in `near_synonyms` (284), then `notes` (10), `context_usage` (9), `word_eng` (1).
+
+The one in `word_eng` is `ตรงไหน`, whose value ends `…<br>` and so has a second, empty bullet. It is the only note in the deck that violates the stricter reading of invariant 5.
+
+**Fix:** strip leading/trailing `<br>` and collapse `<br><br>` to `<br>`. Purely mechanical, no judgement needed — the best first cleanup task in this file.
+
+**Status:** open, not started. Detected by `add_notes.py --validate`; new cards are blocked from introducing it.
 
 ## Not defects
 

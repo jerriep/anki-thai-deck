@@ -8,6 +8,7 @@ docs/notes.md                   note + field contract — READ BEFORE EDITING NO
 docs/deck-structure.md          deck/config/note-model/templates — rarely needed
 docs/cleanup-backlog.md         known content problems, as a work list
 docs/history/                   incident records
+.claude/skills/add-vocab-card/  add a new word to the deck (one note per role)
 ```
 
 **Before editing notes in `deck.json`, read `docs/notes.md`.** It is the full contract: field conventions, invariants, and editing rules. Do not infer the format from a sample of notes — several conventions (sentinel values, deliberate duplicates) look like bugs and aren't.
@@ -30,7 +31,7 @@ Multi-item fields use a pseudo-bullet convention: items start with a literal `"-
 - **Never create a note without a `guid`**, and never regenerate an existing one. CrowdAnki matches on guid with `db.scalar`, so notes sharing one collapse to a single note on import. Use `col.add_note()` or mint one with `anki.utils.guid64()`. This nearly cost 571 notes in Feb 2026.
 - Never change any `crowdanki_uuid`.
 - Never reorder or insert fields without migrating all notes in the same pass.
-- Never touch the `leech` tag or `deck_configurations` — Anki's scheduling state.
+- Never add, remove, or change a note's `tags` unless the user explicitly asks. Never touch `deck_configurations` — Anki's scheduling state.
 - Repeated `word_tha` values are **intentional** — one word in several grammatical roles is several notes. Never auto-deduplicate.
 - Never merge two `form` values into one note, or split one role's senses across notes.
 - Keep `sentence_tha` and `sentence_eng` bullet-aligned; edit them as a pair.
@@ -38,6 +39,5 @@ Multi-item fields use a pseudo-bullet convention: items start with a literal `"-
 ## Conventions
 
 - **Markdown in this repo is not hard-wrapped** — one line per paragraph, soft wrap in the editor. Never reflow to a column width.
-- Provenance tags use the `ai:` namespace (`ai:enriched` is on every note).
 - Memory for this project is the repo itself — `CLAUDE.md` and `docs/`, not any machine-local memory directory, so it travels with the repo to other computers.
-- Planned: skills under `.claude/skills/` for adding new vocab cards and cleaning up existing ones. Not written yet.
+- Adding a card is the `add-vocab-card` skill — never hand-edit `deck.json` to add notes. A cleanup skill is still to be written.
