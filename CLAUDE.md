@@ -3,10 +3,11 @@
 This repo holds a Thai-language Anki deck exported with the **CrowdAnki** plugin. The deck is the product; there is no application code. Work here means reading, validating, and improving deck content.
 
 ```
-Jerrie's_Thai/deck.json         the deck — 1 deck, 1 note model, ~2,788 notes
+Jerrie's_Thai/deck.json         the deck — 1 deck, 1 note model, ~2,795 notes
 docs/notes.md                   note + field contract — READ BEFORE EDITING NOTES
 docs/deck-structure.md          deck/config/note-model/templates — rarely needed
 docs/cleanup-backlog.md         known content problems, as a work list
+docs/enhancements.md            deferred ideas — not defects, not pending work
 docs/history/                   incident records
 .claude/skills/add-vocab-card/  add a new word to the deck (one note per role)
 ```
