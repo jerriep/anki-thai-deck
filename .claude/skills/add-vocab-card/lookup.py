@@ -60,21 +60,9 @@ def strip_html(t):
     return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
-def wiktionary(word):
-    """Return a dict of what the Thai section holds, or None if there is none."""
-    secs = api(action="parse", prop="sections", page=word)
-    if "error" in secs or "parse" not in secs:
-        return None
-    idx = next((s["index"] for s in secs["parse"]["sections"]
-                if s["line"] == "Thai" and s["toclevel"] == 1), None)
-    if idx is None:
-        return None
-    page = api(action="parse", prop="text", page=word, section=idx)
-    if "parse" not in page:
-        return None
-    raw = page["parse"]["text"]["*"]
+def parse_entry(raw):
+    """Pull pronunciation, classifiers and parts of speech out of ONE etymology."""
     txt = strip_html(raw)
-
     out = {"paiboon": None, "rtgs": None, "pos": [], "classifiers": None}
     m = re.search(r"Paiboon\s*:?\s*([^\n]{1,40}?)\s*(?:Royal Institute|$)", txt)
     if m:
@@ -102,6 +90,52 @@ def wiktionary(word):
     return out
 
 
+def wiktionary(word):
+    """Return a dict of what the Thai section holds, or None if there is none."""
+    secs = api(action="parse", prop="sections", page=word)
+    if "error" in secs or "parse" not in secs:
+        return None
+    idx = next((s["index"] for s in secs["parse"]["sections"]
+                if s["line"] == "Thai" and s["toclevel"] == 1), None)
+    if idx is None:
+        return None
+    page = api(action="parse", prop="text", page=word, section=idx)
+    if "parse" not in page:
+        return None
+    raw = page["parse"]["text"]["*"]
+
+    # A Thai page can carry several etymologies, each with its own pronunciation
+    # AND its own parts of speech. Parsing the page flat pairs the first
+    # romanisation with every gloss on the page — on ณ that returns the alphabet
+    # letter's reading for the preposition. So split on the etymology headings
+    # and keep each one's pronunciation with its own glosses.
+    marks = list(re.finditer(r'<h[23] id="(Etymology[^"]*)"[^>]*>', raw))
+    if marks:
+        blocks = [(m.group(1).replace("_", " "),
+                   raw[m.end():(marks[k + 1].start() if k + 1 < len(marks) else len(raw))])
+                  for k, m in enumerate(marks)]
+    else:
+        blocks = [(None, raw)]
+
+    # A Pronunciation section often sits ABOVE the etymology headings and applies
+    # to all of them (รับรอง); other pages give each etymology its own (ณ). Parse
+    # the shared block first and let a per-etymology reading override it.
+    shared = parse_entry(raw[:marks[0].start()]) if marks else None
+
+    etys = []
+    for lab, b in blocks:
+        e = parse_entry(b)
+        if shared:
+            for k in ("paiboon", "rtgs", "classifiers"):
+                if not e[k]:
+                    e[k] = shared[k]
+        e["label"] = lab
+        etys.append(e)
+    etys = [e for e in etys if e["paiboon"] or e["pos"]] or \
+           [dict(parse_entry(raw), label=None)]
+    return {"etys": etys}
+
+
 def longdo(word):
     """Return a trimmed excerpt of Longdo's results, or None."""
     try:
@@ -122,16 +156,30 @@ def report(word, indent=""):
     w = wiktionary(word)
     print(f"{indent}== {word} ==")
     if w:
-        print(f"{indent}  Wiktionary: Paiboon {w['paiboon'] or '(none given)'}"
-              f"   RTGS {w['rtgs'] or '-'}")
-        if w["classifiers"]:
-            print(f"{indent}  classifier: {w['classifiers']}")
-        for name, glosses in w["pos"]:
-            print(f"{indent}  [{name}]")
-            for g in glosses:
-                print(f"{indent}    - {g[:150]}")
-        if not w["pos"]:
-            print(f"{indent}  (Thai section present but no part-of-speech heading parsed)")
+        etys = w["etys"]
+        multi = len(etys) > 1
+        if multi:
+            differ = len({e["paiboon"] for e in etys}) > 1
+            if differ:
+                print(f"{indent}  {len(etys)} etymologies, and they are pronounced "
+                      f"DIFFERENTLY — these are different words sharing a spelling. "
+                      f"Take the romanisation from the same block as the sense you mean.")
+            else:
+                print(f"{indent}  {len(etys)} etymologies, same pronunciation.")
+        for e in etys:
+            pre = indent + ("    " if multi else "  ")
+            if multi:
+                print(f"{indent}  --- {e['label'] or 'etymology'} ---")
+            print(f"{pre}Wiktionary: Paiboon {e['paiboon'] or '(none given)'}"
+                  f"   RTGS {e['rtgs'] or '-'}")
+            if e["classifiers"]:
+                print(f"{pre}classifier: {e['classifiers']}")
+            for name, glosses in e["pos"]:
+                print(f"{pre}[{name}]")
+                for g in glosses:
+                    print(f"{pre}  - {g[:150]}")
+            if not e["pos"]:
+                print(f"{pre}(no part-of-speech heading parsed in this block)")
         return True
     print(f"{indent}  Wiktionary: no Thai entry")
     l = longdo(word)

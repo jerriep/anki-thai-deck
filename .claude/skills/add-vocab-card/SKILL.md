@@ -26,6 +26,8 @@ python3 .claude/skills/add-vocab-card/lookup.py <thai>
 ```
 
 - **Wiktionary** — Paiboon romanisation, part-of-speech headings with glosses, classifiers, often Paiboon-romanised example sentences. This is the only source that gives romanisation.
+
+  A page can hold **several etymologies** — different words that happen to share a spelling. The script prints each separately and says whether they are pronounced alike. When it warns that they differ, take the romanisation from the same block as the sense you want: on `ณ`, etymology 1 is the alphabet letter (`nɔɔ nɔɔ neen`) and etymology 2 is the preposition you actually want (`ná`).
 - **Longdo (NECTEC Lexitron)** — tried automatically when Wiktionary has no Thai entry. Real part of speech, English glosses, a Thai-language definition, usually an example. No romanisation. It reports `ไม่พบคำ` when it genuinely has nothing, so its silence means something.
 
 **Expect Wiktionary to miss multi-word units.** It is a headword dictionary. Measured against a sample of this deck: 10/10 action verbs, 10/10 classifiers, 6–7/10 nouns and stative verbs, but **2/10 phrases and 0/10 grammar patterns**. Compounds like ครัวปูน and ขี้บ่น are missing too.
