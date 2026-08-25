@@ -84,13 +84,13 @@ Ten fields, all non-empty. Multi-item fields are pseudo-bullets: each item start
 | `sentence_tha` | 2–3 sentences per sense, **grouped by sense in the same order as `word_eng`**. Bulleted. No romanisation. |
 | `sentence_eng` | Translations, bullet for bullet, same order. Must have exactly the same bullet count. |
 | `near_synonyms` | `- <strong>คำ (rom):</strong> how this word differs from it` per bullet. Contrast, do not just list. `N/A` if there are genuinely none. |
-| `classifier` | Real classifier only when `form` is `noun`, as `เล่ม (lêm)`, optionally with a trailing explanation. Otherwise the literal `N/A`. |
+| `classifier` | Real classifier only when `form` is `noun`, as `เล่ม (lêm)`, optionally with a trailing explanation. Otherwise the empty string — this is the one field allowed to be empty, and the card template hides it when it is. |
 
 Do not set `tags`. New notes get none, and tags are only ever written when the user explicitly asks for one.
 
 **Every field is study material.** It is read on a card during review, by someone learning Thai. Nothing about the deck's own workings belongs in one — no reasoning about which `form` value you picked or why, no mention of this schema, these eleven values, other notes in the deck, or which dictionary you consulted. `notes` is for the language: etymology, register, collocations, memory aids. Decisions about the deck go to the user in the chat, where they can act on them.
 
-`N/A` is a real sentinel in `near_synonyms` and `classifier` — it is how those fields say "nothing here" without breaking the no-empty-fields invariant. Do not use `N/A` in any other field.
+`N/A` is a real sentinel in `near_synonyms` — it is how that field says "nothing here" without breaking the no-empty-fields invariant. Do not use `N/A` in any other field. **`classifier` is the exception to that invariant**: it is left genuinely empty when the word has no classifier, because the card template keys off emptiness to decide whether to render the line at all. Writing `N/A` there puts the literal text on the card.
 
 Write the payload as a JSON list to the scratchpad — one object per note, keys named exactly as in the table, values as strings:
 
@@ -107,7 +107,7 @@ python3 .claude/skills/add-vocab-card/add_notes.py --add <payload>.json --dry-ru
 python3 .claude/skills/add-vocab-card/add_notes.py --add <payload>.json             # write
 ```
 
-The script refuses to write anything if any note fails a check, and tells you which rule and why. Beyond the deck's invariants it also enforces the conventions in the step-4 table — Thai script in `word_tha`, `- ` on every bullet of `context_usage` and `near_synonyms`, `N/A` in `classifier` on anything that is not a noun, no line breaks or stray spaces. Fix the payload and re-run; do not work around it.
+The script refuses to write anything if any note fails a check, and tells you which rule and why. Beyond the deck's invariants it also enforces the conventions in the step-4 table — Thai script in `word_tha`, `- ` on every bullet of `context_usage` and `near_synonyms`, an empty `classifier` on anything that is not a noun, no line breaks or stray spaces. Fix the payload and re-run; do not work around it.
 
 Then report, per card, **how well grounded it is** — the user needs this at review time, and it is deliberately not stored anywhere:
 

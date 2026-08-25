@@ -5,7 +5,7 @@ Everything needed to read, create, or repair a note in `Jerrie's_Thai/deck.json`
 - Container structure (deck, config, note model, card templates) → [`deck-structure.md`](deck-structure.md). Not needed for note work.
 - Known content problems and the cleanup work list → [`cleanup-backlog.md`](cleanup-backlog.md).
 
-Written from the export of 2026-08-25 (2,788 notes). Counts are a snapshot; the structural rules are the contract.
+Written from the export of 2026-08-25 (2,788 notes). Counts are a snapshot; the structural rules are the contract. The `classifier` figures in §6 are the only ones since refreshed — they come from the post-rework export later the same day, by which point the deck held 2,795 notes.
 
 ## 1. The note object
 
@@ -164,14 +164,16 @@ The block count is not guaranteed to match the `word_eng` sense count — it dif
 คน (khon) - for people, or องค์ (ong) - for revered beings
 ```
 
-> **`"N/A"` is a specified sentinel, not an accident.** The generator was told to fill this field only when the `form` is `noun`, and write `"N/A"` otherwise; 2,129 of 2,788 notes hold it. "Has a classifier" tests must compare against `"N/A"`, not `""`. Adherence is near-total — only 3 non-noun notes carry a real classifier. Of the 1,024 nouns, 368 still hold `"N/A"`: some genuinely uncountable or abstract, some simply a gap.
+> **`classifier` is the one field that may be empty**, and emptiness is what "no classifier" means. It is filled only when the `form` is `noun`; 2,135 of 2,795 notes are empty. "Has a classifier" tests compare against `""`.
+>
+> This field used to hold the literal `"N/A"` instead — a sentinel the generator was told to write, so that no field anywhere was empty. It was cleared deck-wide on 2026-08-25 when `classifier` was wired into the card templates, which use `{{#classifier}}` to hide the line: that conditional tests for emptiness, so the sentinel would have printed "Classifier: N/A" on 2,135 cards. Of the 1,027 nouns, 368 are still empty — some genuinely uncountable or abstract, some simply a gap.
 
 ## 7. Structural invariants
 
 These hold across all 2,788 notes as of 2026-08-25, verified after the guid repair. They are the natural checks for a validator.
 
 1. Every note has exactly 10 field entries.
-2. No field anywhere is the empty string.
+2. No field except `classifier` is the empty string. `classifier` is empty on any note that has no classifier — see §6.
 3. Every `note_model_uuid` resolves to the one note model.
 4. `sentence_tha` and `sentence_eng` have **equal bullet counts** in every note.
 5. `word_eng` always begins with `"- "`.

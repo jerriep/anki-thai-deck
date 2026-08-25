@@ -92,7 +92,7 @@ def check_note(fields, guid, seen_guids, strict=False):
     if bad:
         return bad          # every check below assumes strings
     for name, val in f.items():
-        if val == "":
+        if val == "" and name != "classifier":
             bad.append(f"{name}: empty string (invariant 2 — use 'N/A' where the "
                        f"field convention allows it)")
     if not f["word_eng"].startswith("- "):
@@ -120,8 +120,8 @@ def check_note(fields, guid, seen_guids, strict=False):
             for i, b in enumerate(bullets(f[name])):
                 if not b.startswith("- "):
                     bad.append(f"{name}: bullet {i + 1} does not start with '- '")
-        if f["form"] != "noun" and f["classifier"] != "N/A":
-            bad.append(f"classifier: must be the literal 'N/A' when form is "
+        if f["form"] != "noun" and f["classifier"] != "":
+            bad.append(f"classifier: must be empty when form is "
                        f"{f['form']!r} — a real classifier belongs only on a noun")
         for name, val in f.items():
             if "\n" in val or "\r" in val:

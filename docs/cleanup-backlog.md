@@ -6,7 +6,9 @@ Field conventions and the invariants a cleanup must preserve are in [`notes.md`]
 
 Findings from the 2026-08-25 analysis (2,788 notes). Counts are from that snapshot. Several items below were re-scoped once the original generation prompts resurfaced — where a convention turns out to have been *specified*, deviations are drift to normalise; where it was never specified, the field is unconstrained and the decision is what the standard should be.
 
-## Open items
+## Items
+
+**Item numbers are stable.** A resolved item keeps its number and says so in its heading, rather than being deleted or renumbered — other documents cite these numbers. Items 2 and 6 are done; 1, 3, 4, 5, 7, 8 and 9 are open.
 
 ### 1. Romanisation drifts between fields
 
@@ -20,15 +22,17 @@ Findings from the 2026-08-25 analysis (2,788 notes). Counts are from that snapsh
 
 **Status:** open, not started — larger than it looked. New cards written by the `add-vocab-card` skill already use Paiboon.
 
-### 2. `classifier` `"N/A"` sentinel
+### 2. `classifier` `"N/A"` sentinel — resolved 2026-08-25
 
-2,129 of 2,788 notes hold the literal string `"N/A"` instead of an empty value. **This was specified**, not accidental — the generation prompt said to fill the field only when the part of speech is noun and write "N/A" otherwise, and adherence is near-total (only 3 non-noun notes carry a real classifier). Invisible today because no card template renders `classifier` — but if it is ever wired into the templates, `{{#classifier}}` will not suppress these and 2,129 cards will display "N/A".
+The sentinel is gone. `classifier` is empty wherever the word has no classifier, and the field is now rendered on the card.
 
-Related but separate: 368 of the 1,024 nouns also hold `"N/A"`. Some are genuinely uncountable or abstract; the rest are a coverage gap.
+It held the literal `"N/A"` on 2,135 of 2,795 notes. That was **specified**, not accidental — the generation prompt said to fill the field only when the part of speech is noun and write "N/A" otherwise — and it stayed invisible because no card template referenced ord 9. Wiring the field in forced the decision: `{{#classifier}}` tests for emptiness, so the sentinel would have printed "Classifier: N/A" on all 2,135.
 
-**Options:** replace the sentinel with `""` (breaks invariant 2, "no field is the empty string" — that invariant would need restating), or leave it and make the template use `{{^…}}`/explicit filtering, or leave it and never render the field.
+**Taken:** the first option — replace the sentinel with `""`, and restate invariant 2 as "no field *except `classifier`* is the empty string". Done with Anki's own field-scoped find-and-replace on `^N/A$`, so `near_synonyms` was untouched. [`notes.md`](notes.md) §6 and §7 and [`deck-structure.md`](deck-structure.md) §5.2 were updated in the same pass, and `add-vocab-card` now validates new cards against `""` rather than `"N/A"`.
 
-**Status:** open — needs a decision before it can be actioned.
+Still open, and now visible on the card rather than hidden behind a sentinel: **368 of the 1,027 nouns have no classifier.** Some are genuinely uncountable or abstract; the rest are a coverage gap.
+
+`"N/A"` remains a live sentinel in `near_synonyms` — see item 5.
 
 ### 3. `context_usage` label shape varies — mostly answered
 
@@ -62,11 +66,11 @@ The least consistent field in the deck, because the generation prompt asked only
 
 **Status:** open, not started — the bullet/colon pass is a good first cleanup task; the prose entries are a second, larger one.
 
-### 6. Dead CSS in the note model
+### 6. Dead CSS in the note model — resolved 2026-08-25
 
-The `#hint` show/hide widget in the model CSS (`.hidden`/`.shown`, `.trigger`/`.payload`) is used by neither card template — left over from an earlier template design. Safe to remove, harmless to keep. See [`deck-structure.md`](deck-structure.md) §5.4.
+The `#hint` show/hide widget in the model CSS (`.hidden`/`.shown`, `.trigger`/`.payload`) was used by neither card template — left over from an earlier template design. Removed in the 2026-08-25 template rework, which put the three reference fields (`context_usage`, `notes`, `near_synonyms`) inside native `<details>` elements. That is the job `#hint` was written for, done without JavaScript.
 
-**Status:** open, cosmetic.
+The same pass dropped the stylesheet's hard-coded `color: black` / `background-color: white`, which had been overriding Anki's dark theme on AnkiDroid and AnkiMobile. See [`deck-structure.md`](deck-structure.md) §5.4.
 
 ### 7. Recurrence risk from the Feb 2026 guid incident
 
