@@ -59238,6 +59238,28 @@
             "guid": "h,oM#[!W{;",
             "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
             "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- clumsy / butterfingered / accident-prone (physically awkward — tripping, bumping into things, or dropping objects)",
+                "ซุ่มซ่าม",
+                "sûm-sâam",
+                "stative verb",
+                "- <strong>Physical clumsiness:</strong> Describes someone who frequently trips, knocks things over, spills drinks, or drops objects due to awkward movements or lack of coordination.<br>- <strong>Playful teasing:</strong> Very commonly used affectionately or teasingly among family, partners, and close friends when someone has a minor mishap.",
+                "Can follow action verbs directly as a manner complement (e.g. เดินซุ่มซ่าม — to walk clumsily). Unlike ป้ำๆ เป๋อๆ (mental flustering or absent-mindedness), ซุ่มซ่าม is specifically about physical mishaps.",
+                "- วันนี้ฉันซุ่มซ่ามจัง ทำแก้วแตกไปแล้วสองใบ<br>- อย่าเดินซุ่มซ่าม เดี๋ยวก็สะดุดล้มอีกหรอก<br>- เขาเป็นคนซุ่มซ่าม ชอบเดินชนโต๊ะอยู่เรื่อย",
+                "- I'm so clumsy today — I've already broken two glasses.<br>- Don't walk so clumsily, or you'll trip and fall again.<br>- He's a clumsy person; he keeps bumping into the table.",
+                "- <strong>ป้ำๆ เป๋อๆ (bpâm-bpâm bpə̌ə-bpə̌ə):</strong> clumsy / flustered / absent-minded (mentally bumbling or confused, rather than physical awkwardness)<br>- <strong>งุ่มง่าม (ngûm-ngâam):</strong> slow, awkward, and fumbling in movement (often from stiffness or age)<br>- <strong>สะเพร่า (sà-prâo):</strong> careless / sloppy with details or tasks (mental oversight rather than physical clumsiness)",
+                "",
+                "everyday",
+                "",
+                "- <strong>ซุ่ม (sûm):</strong> to lurk / to lie in wait / to do something secretly",
+                "top 5k"
+            ],
+            "guid": "Hl]R;v`USL",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
         }
     ],
     "reviewLimit": null,
