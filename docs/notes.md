@@ -5,7 +5,7 @@ Everything needed to read, create, or repair a note in `Jerrie's_Thai/deck.json`
 - Container structure (deck, config, note model, card templates) → [`deck-structure.md`](deck-structure.md). Not needed for note work.
 - Known content problems and cleanup progress → [`cleanup-backlog.md`](cleanup-backlog.md).
 
-Updated 2026-12-14 for the 14-field schema (2,851 notes total; 291 upgraded in the pilot + Wave 1 leech pass, 2,560 legacy notes remaining).
+Updated 2026-12-15 for the 14-field schema (2,460 notes total; all 2,460 upgraded to the current contract).
 
 ## 1. The note object
 
@@ -69,7 +69,7 @@ Every note carries a `tags` array. **Do not add, remove, or change a tag unless 
 
 ## 4. Markup and bullets
 
-Field HTML uses **only** `<br>` and `<strong>` (a few legacy notes contain `<em>`; never author it). No `<p>`, `<div>`, `<ul>`, or `<li>`, and no literal line breaks `\n`.
+Field HTML uses **only** `<br>` and `<strong>`. No `<p>`, `<div>`, `<ul>`, `<li>`, or `<em>`, and no literal line breaks `\n`.
 
 Multi-item fields use pseudo-bullets: each item starts with a literal `"- "` and items are joined by `<br>`. Never put a leading, trailing, or doubled `<br>`.
 
@@ -93,13 +93,13 @@ Multi-item fields use pseudo-bullets: each item starts with a literal `"- "` and
 
 **`classifier` (9)** — real Thai classifier only when `form` is `noun`, e.g. `เล่ม (lêm) — for books`. Empty string `""` on all non-nouns and on uncountable/abstract nouns.
 
-**`register` (10)** — controlled label, exactly one of: `formal`, `written`, `polite`, `everyday`, `casual`, `colloquial`, `slang`, `vulgar`. Rendered beside `form` on the `Eng -> Thai` front and on both answers. (Empty on legacy notes not yet upgraded.)
+**`register` (10)** — controlled label, exactly one of: `formal`, `written`, `polite`, `everyday`, `casual`, `colloquial`, `slang`, `vulgar`. Rendered beside `form` on the `Eng -> Thai` front and on both answers.
 
 **`components` (11)** — morpheme breakdown for compounds and phrases, e.g. `ค้น (kón, search) + คว้า (kwáa, grab)`. Empty string `""` for single-morpheme root words. Rendered directly below the headword on answers when non-empty.
 
 **`confusables` (12)** — tone, vowel-length, or consonant minimal pairs (prioritising words in this deck), formatted as `- <strong>คำ (paiboon):</strong> brief gloss`, joined by `<br>`. Empty string `""` if none.
 
-**`frequency` (13)** — usage band, exactly one of: `top 1k`, `top 2k`, `top 5k`, `5k+`. Not rendered on the card; used for sorting/filtering in Anki's browser. (Empty on legacy notes not yet upgraded.)
+**`frequency` (13)** — usage band, exactly one of: `top 1k`, `top 2k`, `top 5k`, `5k+`. Not rendered on the card; used for sorting/filtering in Anki's browser.
 
 ## 6. Structural invariants
 
@@ -109,7 +109,7 @@ Multi-item fields use pseudo-bullets: each item starts with a literal `"- "` and
 4. `sentence_tha` and `sentence_eng` have **equal bullet counts** in every note, and every bullet starts with `"- "`.
 5. `word_eng` always begins with `"- "`.
 6. `word_tha`, `word_phonetic`, `form`, `register`, and `frequency` contain no HTML.
-7. Field HTML is restricted to `<br>` and `<strong>` (plus legacy `<em>`).
+7. Field HTML is restricted to `<br>` and `<strong>`.
 8. Every note has a non-empty `guid`, and every `guid` is unique.
 9. Every `context_usage` begins with `- <strong>`.
 

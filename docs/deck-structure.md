@@ -10,7 +10,7 @@ Updated 2026-12-14.
 
 ```
 Jerrie's_Thai/
-├── deck.json     ~8.5 MB, 2,851 notes
+├── deck.json     ~5.2 MB, 2,460 notes
 └── media/        empty — the deck has no recorded audio or images
 ```
 
@@ -30,7 +30,7 @@ Every object carries a `__type__` discriminator:
 Deck
 ├── deck_configurations: [ DeckConfig ]        (1 entry)
 ├── note_models:         [ NoteModel ]         (1 entry)
-├── notes:               [ Note ]              (2,851 entries)
+├── notes:               [ Note ]              (2,460 entries)
 └── children:            [ Deck ]              (empty — flat deck)
 ```
 
