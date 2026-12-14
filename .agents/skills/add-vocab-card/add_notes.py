@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """Append notes to Jerrie's_Thai/deck.json in CrowdAnki format.
 
-Takes named fields, maps them to the positional array, mints a guid, validates,
-and writes with CrowdAnki's exact serialisation. Never edit deck.json by hand —
-the positional mapping and the guid are the two things that silently destroy
-data, and both are handled here.
+Takes named fields, maps them to the 14-field positional array, mints a guid,
+validates, and writes with CrowdAnki's exact serialisation. Never edit deck.json
+by hand — the positional mapping and the guid are the two things that silently
+destroy data, and both are handled here.
 
 Usage:
-  add_notes.py --check "<thai>"          list existing notes for a word
-  add_notes.py --add notes.json          validate + append (writes)
+  add_notes.py --check "<thai>"            list existing notes for a word
+  add_notes.py --add notes.json            validate + append (writes)
   add_notes.py --add notes.json --dry-run  validate + show, write nothing
-  add_notes.py --validate                run all invariants over the deck
+  add_notes.py --validate                  run all invariants over the deck
 
-Payload for --add: a JSON list of objects, each with these ten keys:
-  word_eng word_tha word_phonetic form context_usage
-  notes sentence_tha sentence_eng near_synonyms classifier
-Optional per object: "tags" — omit it. New notes get no tags, and tags are
-never written unless the user explicitly asks for one.
+Payload for --add: a JSON list of objects, each with these 14 keys:
+  word_eng word_tha word_phonetic form context_usage notes
+  sentence_tha sentence_eng near_synonyms classifier
+  register components confusables frequency
+Optional per object: "tags" — omit it. New notes get no tags unless explicitly requested.
 """
 import argparse, json, os, random, re, string, sys
 
@@ -25,14 +25,31 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
 DECK = os.path.join(REPO, "Jerrie's_Thai", "deck.json")
 MODEL_UUID = "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195"
 
-FIELDS = ["word_eng", "word_tha", "word_phonetic", "form", "context_usage",
-          "notes", "sentence_tha", "sentence_eng", "near_synonyms", "classifier"]
+FIELDS = [
+    "word_eng", "word_tha", "word_phonetic", "form", "context_usage",
+    "notes", "sentence_tha", "sentence_eng", "near_synonyms", "classifier",
+    "register", "components", "confusables", "frequency",
+]
 
-FORMS = {"noun", "action verb", "stative verb", "phrase", "adverb", "classifier",
-         "grammar pattern", "preposition", "expression", "particle", "adjective"}
+FORMS = {
+    "noun", "action verb", "stative verb", "phrase", "adverb", "classifier",
+    "grammar pattern", "preposition", "expression", "particle", "adjective",
+    "conjunction", "pronoun", "auxiliary verb", "determiner",
+}
+REGISTERS = {
+    "formal", "written", "polite", "everyday", "casual", "colloquial", "slang", "vulgar",
+}
+FREQUENCIES = {"top 1k", "top 2k", "top 5k", "5k+"}
 
-# invariant 7 permits <em>, though only one legacy note uses it. Do not author it.
+# Optional fields that may be empty on any note
+OPTIONAL_FIELDS = {"notes", "near_synonyms", "classifier", "register", "components", "confusables", "frequency"}
+# On newly authored notes (strict=True), register and frequency are required
+STRICT_REQUIRED = {"word_eng", "word_tha", "word_phonetic", "form", "context_usage",
+                   "sentence_tha", "sentence_eng", "register", "frequency"}
+
 ALLOWED_TAGS = re.compile(r"</?(br|strong|em)>")
+STRICT_ALLOWED_TAGS = re.compile(r"</?(br|strong)>")
+RTGS_DRIFT = re.compile(r"(?<![a-z])(kh|ph|th)|kʰ|pʰ|tʰ|ŋ|oh(?![a-z])", re.I)
 THAI = re.compile(r"[\u0e00-\u0e7f]")
 
 
@@ -57,13 +74,9 @@ def load():
 
 
 def save(deck):
-    # write a sibling temp file and rename it over the deck. os.replace is atomic,
-    # so an interrupted write leaves the old deck.json intact rather than a
-    # half-written 8 MB file — this file is the product, and there is no other copy.
     tmp = DECK + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        # no trailing newline — CrowdAnki writes none, and adding one puts a
-        # spurious hunk in every diff that a re-export then reverts
+        # no trailing newline — CrowdAnki writes none
         json.dump(deck, f, ensure_ascii=False, indent=4, sort_keys=True)
         f.flush()
         os.fsync(f.fileno())
@@ -71,79 +84,83 @@ def save(deck):
 
 
 def bullets(s):
-    return s.split("<br>")
+    return s.split("<br>") if s else []
 
 
 def check_note(fields, guid, seen_guids, strict=False):
-    """Return a list of invariant violations for one note.
-
-    strict=True adds the conventions SKILL.md states in prose but the deck does
-    not universally hold to. They gate new cards only: running them over the
-    existing deck would just restate cleanup-backlog.md items 2 and 5.
-    """
+    """Return a list of invariant violations for one note."""
     bad = []
-    f = dict(zip(FIELDS, fields))
-    if len(fields) != 10:
-        bad.append(f"expected 10 fields, got {len(fields)}")
+    if len(fields) != len(FIELDS):
+        bad.append(f"expected {len(FIELDS)} fields, got {len(fields)}")
         return bad
+    f = dict(zip(FIELDS, fields))
     for name, val in f.items():
         if not isinstance(val, str):
             bad.append(f"{name}: not a string")
     if bad:
-        return bad          # every check below assumes strings
-    for name, val in f.items():
-        if val == "" and name != "classifier":
-            bad.append(f"{name}: empty string (invariant 2 — use 'N/A' where the "
-                       f"field convention allows it)")
+        return bad
+
+    req = STRICT_REQUIRED if strict else (set(FIELDS) - OPTIONAL_FIELDS)
+    for name in req:
+        if f[name] == "":
+            bad.append(f"{name}: empty string")
+
     if not f["word_eng"].startswith("- "):
-        bad.append("word_eng: must start with '- ' (invariant 5)")
+        bad.append("word_eng: must start with '- '")
     if not f["context_usage"].startswith("- <strong>"):
-        bad.append("context_usage: must start with '- <strong>' (invariant 9)")
-    for name in ("word_tha", "word_phonetic", "form"):
+        bad.append("context_usage: must start with '- <strong>'")
+    for name in ("word_tha", "word_phonetic", "form", "register", "frequency"):
         if "<" in f[name] or ">" in f[name]:
-            bad.append(f"{name}: must contain no HTML (invariant 6)")
+            bad.append(f"{name}: must contain no HTML")
+
+    tag_re = STRICT_ALLOWED_TAGS if strict else ALLOWED_TAGS
     for name, val in f.items():
-        stripped = ALLOWED_TAGS.sub("", val)
+        stripped = tag_re.sub("", val)
         if "<" in stripped or ">" in stripped:
-            bad.append(f"{name}: HTML beyond <br>/<strong> (invariant 7)")
-    for name, val in f.items():
+            bad.append(f"{name}: disallowed HTML tag")
         if val.startswith("<br>") or val.endswith("<br>") or "<br><br>" in val:
-            bad.append(f"{name}: stray <br> (leading, trailing, or doubled) — "
-                       f"<br> joins items, it does not pad them")
+            bad.append(f"{name}: stray <br> (leading, trailing, or doubled)")
+
+    if f["register"] and f["register"] not in REGISTERS:
+        bad.append(f"register: invalid value {f['register']!r}")
+    if f["frequency"] and f["frequency"] not in FREQUENCIES:
+        bad.append(f"frequency: invalid value {f['frequency']!r}")
+
     if strict:
         if not THAI.search(f["word_tha"]):
-            bad.append("word_tha: contains no Thai script — this field is bare "
-                       "Thai, never romanisation or English")
-        for name in ("context_usage", "near_synonyms"):
-            if f[name] == "N/A":
+            bad.append("word_tha: contains no Thai script")
+        if RTGS_DRIFT.search(f["word_phonetic"]):
+            bad.append(f"word_phonetic: Paiboon drift ({f['word_phonetic']!r}) — no kh/ph/th/kʰ/ŋ/oh")
+        if f["near_synonyms"].strip().upper() == "N/A":
+            bad.append("near_synonyms: use '' instead of 'N/A'")
+        for name in ("context_usage", "near_synonyms", "confusables"):
+            if not f[name]:
                 continue
             for i, b in enumerate(bullets(f[name])):
                 if not b.startswith("- "):
                     bad.append(f"{name}: bullet {i + 1} does not start with '- '")
         if f["form"] != "noun" and f["classifier"] != "":
-            bad.append(f"classifier: must be empty when form is "
-                       f"{f['form']!r} — a real classifier belongs only on a noun")
+            bad.append(f"classifier: must be empty when form is {f['form']!r}")
         for name, val in f.items():
             if "\n" in val or "\r" in val:
-                bad.append(f"{name}: contains a line break — a field is one line, "
-                           f"and <br> is what separates items")
+                bad.append(f"{name}: contains a line break — use <br>")
             if val != val.strip():
                 bad.append(f"{name}: leading or trailing whitespace")
+
     nt, ne = len(bullets(f["sentence_tha"])), len(bullets(f["sentence_eng"]))
     if nt != ne:
-        bad.append(f"sentence_tha has {nt} bullets, sentence_eng has {ne} "
-                   f"(invariant 4 — they must match, bullet for bullet)")
+        bad.append(f"sentence_tha has {nt} bullets, sentence_eng has {ne}")
     for name in ("sentence_tha", "sentence_eng", "word_eng"):
         for i, b in enumerate(bullets(f[name])):
             if not b.startswith("- "):
                 bad.append(f"{name}: bullet {i + 1} does not start with '- '")
+
     if not guid:
-        bad.append("guid: empty (invariant 8)")
+        bad.append("guid: empty")
     elif guid in seen_guids:
-        bad.append(f"guid: {guid!r} already exists in the deck (invariant 8)")
+        bad.append(f"guid: {guid!r} already exists in the deck")
     if f["form"] not in FORMS:
-        bad.append(f"WARN form: {f['form']!r} is outside the eleven enumerated "
-                   f"values — allowed, but confirm it is deliberate")
+        bad.append(f"WARN form: {f['form']!r} is outside the standard list")
     return bad
 
 
@@ -157,32 +174,28 @@ def cmd_check(word):
     for n in hits:
         f = n["fields"]
         first = f[0].split("<br>")[0][2:]
-        print(f"  form={f[3]!r:20} phonetic={f[2]!r:22} guid={n['guid']!r}")
+        reg = f[10] or "-"
+        print(f"  form={f[3]!r:18} reg={reg!r:12} phonetic={f[2]!r:20} guid={n['guid']!r}")
         print(f"       {first}")
     return 0
 
 
 def cmd_validate(full=False):
-    """Report invariant violations across the whole deck, grouped by kind.
-
-    The deck carries some known pre-existing violations (see
-    docs/cleanup-backlog.md). This is a survey, not a gate — the gate that
-    matters is the per-note check run by --add, which refuses to write.
-    """
     import collections
     deck = load()
     guids = set()
     groups = collections.defaultdict(list)
-    for i, n in enumerate(deck["notes"]):
+    for n in deck["notes"]:
         if n.get("note_model_uuid") != MODEL_UUID:
             groups["wrong note_model_uuid"].append(n["fields"][1])
         for p in check_note(n["fields"], n.get("guid", ""), guids):
             if p.startswith("WARN"):
                 continue
             field, _, detail = p.partition(": ")
-            groups[f"{field}: {detail.split(' \u2014 ')[0]}"].append(n["fields"][1])
+            groups[f"{field}: {detail.split(' — ')[0]}"].append(n["fields"][1])
         guids.add(n.get("guid", ""))
-    print(f"{len(deck['notes'])} notes, {len(guids)} distinct guids")
+    upgraded = sum(1 for n in deck["notes"] if n["fields"][10])
+    print(f"{len(deck['notes'])} notes ({upgraded} upgraded), {len(guids)} distinct guids")
     if not groups:
         print("All invariants hold.")
         return 0
@@ -253,7 +266,7 @@ def cmd_add(path, dry_run, allow_duplicate):
 
     for n in staged:
         print(f"  {'would add' if dry_run else 'added'}: {n['fields'][1]} "
-              f"({n['fields'][3]}) guid={n['guid']}")
+              f"({n['fields'][3]} · {n['fields'][10]}) guid={n['guid']}")
     if dry_run:
         print(f"Dry run — {len(staged)} note(s) validated, deck.json untouched.")
         return 0
