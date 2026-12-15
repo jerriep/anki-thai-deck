@@ -4,7 +4,7 @@ The parts of `Jerrie's_Thai/deck.json` that are *not* notes: file layout, the ob
 
 **Adding or cleaning cards does not require any of this.** Read it when changing a card template, adding or reordering a field, or debugging an import. For note work see [`notes.md`](notes.md).
 
-Updated 2026-12-14.
+Updated 2026-12-15.
 
 ## 1. File layout
 
@@ -87,7 +87,7 @@ Both answers render the same block sequence, hiding any empty field:
 1. **Prompt block** — headword, `{{tts th_TH:word_tha}}` replay button, `word_phonetic`, gloss, and `form · register`
 2. **Sublines** — `Parts: {{components}}` and `Classifier: {{classifier}}` (each shown only when non-empty)
 3. **Example sentences** — `sentence_tha` and `sentence_eng` interleaved pair-by-pair (each Thai sentence directly above its dimmed English gloss) via a small inline script, with automatic fallback to stacked blocks if JS is unavailable or counts differ
-4. **Collapsed reference sections (`<details>`)** — `Context & usage` (`context_usage`), `Compare with` (`near_synonyms`), `Confusables` (`confusables`), and `Notes` (`notes`), all closed by default
+4. **Reference sections** — `Context & usage` (`context_usage`), `Compare with` (`near_synonyms`), `Confusables` (`confusables`), and `Notes` (`notes`), all always visible when non-empty
 
 `frequency` is intentionally not displayed on the card; it is for sorting and filtering in Anki's browser.
 
