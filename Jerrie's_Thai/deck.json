@@ -15752,7 +15752,7 @@
                 "",
                 "everyday",
                 "",
-                "- <strong>ดอย (dɔɔi):</strong> mountain / hill (northern Thai, ɔɔ vs oo)<br>- <strong>ด้วย (dûai):</strong> with / also / too",
+                "- <strong>ดอย (dɔɔi):</strong> mountain / hill (northern Thai, ɔɔ vs oo)<br>- <strong>ด้วย (dûai):</strong> with / also / too<br>- <strong>โดน (doon):</strong> to hit / touch / get exposed to; spoken passive voice marker (differs only in final -n vs -i)",
                 "top 1k"
             ],
             "guid": "Ei!Kkx3Fcf",
@@ -19136,7 +19136,7 @@
                 "",
                 "everyday",
                 "",
-                "- <strong>โกง (goong):</strong> to cheat / to defraud (differs only in final -ng vs -n)",
+                "- <strong>โกง (goong):</strong> to cheat / to defraud (differs only in final -ng vs -n)<br>- <strong>โดน (doon):</strong> to hit / touch; spoken passive voice marker (initial ด instead of ก)",
                 "top 5k"
             ],
             "guid": "p9y:BGK:[N",
@@ -29044,7 +29044,7 @@
                 "Do not confuse picking up a person (รับ, ráp) with picking up a small object with your hand (หยิบ, yìp). Also forms many compounds such as รับประทาน (eat, polite), รับสมัคร (recruit), and รับรอง (guarantee).",
                 "- เดี๋ยวเย็นนี้ผมขับรถไปรับคุณที่สถานีรถไฟนะครับ<br>- วันนี้รับเครื่องดื่มอะไรดีคะ<br>- โทษทีเมื่อกี้ไม่ได้รับโทรศัพท์ เพราะกำลังประชุมอยู่",
                 "- This evening I'll drive to pick you up at the train station.<br>- What drink would you like today?<br>- Sorry I didn't answer the phone just now — I was in a meeting.",
-                "- <strong>หยิบ (yìp):</strong> to pick up a physical object with your hand; รับ is to pick up a person, receive something, or answer a call.<br>- <strong>ยอมรับ (yɔɔm-ráp):</strong> specifically to admit, acknowledge, or accept a fact or truth; รับ is broader and more concrete.<br>- <strong>รับสาย (ráp sǎai):</strong> specifically to answer a phone call; รับ alone works when โทรศัพท์ is clear from context.",
+                "- <strong>หยิบ (yìp):</strong> to pick up a physical object with your hand; รับ is to pick up a person, receive something, or answer a call.<br>- <strong>ยอมรับ (yɔɔm-ráp):</strong> specifically to admit, acknowledge, or accept a fact or truth; รับ is broader and more concrete.<br>- <strong>รับสาย (ráp sǎai):</strong> specifically to answer a phone call; รับ alone works when โทรศัพท์ is clear from context.<br>- <strong>ได้รับ (dâai-ráp):</strong> more formal compound used for receiving official/positive outcomes and building positive passive expressions (e.g. ได้รับเชิญ, ได้รับการอนุมัติ)",
                 "",
                 "everyday",
                 "",
@@ -52705,19 +52705,19 @@
         {
             "__type__": "Note",
             "fields": [
-                "- passive voice marker (indicates the subject undergoes an action; neutral to formal)",
-                "ถูก",
-                "tùuk",
-                "particle",
-                "- <strong>Passive voice marker:</strong> Placed before the verb (or before an optional agent + verb) in the pattern <strong>subject + ถูก + (agent) + verb</strong> to show the subject undergoes an action.<br>- <strong>Tone and register:</strong> Traditionally used for unwanted or adverse events, though in modern formal/news Thai it is also used for neutral passives (e.g., ถูกเชิญ, to be invited).",
-                "The agent is completely optional: รถถูกขโมย (the car was stolen) needs no agent, while เขาถูกตำรวจจับ (he was arrested by the police) includes one. Note that ถูก is more formal than โดน (not the other way around).",
+                "- to be [verb]ed (passive voice; neutral to formal, traditionally adverse)",
+                "subject + ถูก + (agent) + verb",
+                "subject + tùuk + (agent) + verb",
+                "grammar pattern",
+                "- <strong>Core slot structure:</strong> Place ถูก before the verb (or before an optional agent + verb) to show the subject undergoes the action: subject + ถูก + (agent) + verb. The agent is freely omitted when unknown or unimportant (รถถูกขโมย \"the car was stolen\").<br>- <strong>Register & nuance:</strong> More neutral and formal than โดน. Traditionally used for unwanted events (ถูกขโมย, ถูกจับ, ถูกดุ), but in modern news, business, and formal Thai it also covers neutral passives (ถูกสร้างขึ้น \"was built\", ถูกเชิญ \"was invited\").",
+                "In formal or written Thai, an agent can also be placed at the end with โดย (dooi, \"by\") instead of between ถูก and the verb: บ้านหลังนี้ถูกสร้างขึ้นโดยสถาปนิกชาวไทย. In everyday speech, Thai speakers usually switch to โดน for unpleasant experiences and ได้รับ for welcome or official ones.",
                 "- จักรยานของฉันถูกขโมยไปจากหน้าคอนโด<br>- เขาถูกเจ้านายดุเพราะมาทำงานสาย<br>- บ้านหลังนี้ถูกสร้างขึ้นเมื่อกว่าห้าสิบปีที่แล้ว",
                 "- My bicycle was stolen from in front of the condo.<br>- He was scolded by his boss for coming to work late.<br>- This house was built more than fifty years ago.",
-                "- <strong>โดน (doon):</strong> more colloquial passive marker, almost exclusively for negative or unwanted experiences (whereas ถูก is more neutral/formal)<br>- <strong>ได้รับ (dâi-ráp):</strong> formal passive-like marker specifically for positive or welcome actions (e.g., ได้รับเชิญ, ได้รับรางวัล)",
+                "- <strong>subject + โดน + (agent) + verb (doon):</strong> everyday spoken passive, almost exclusively for unpleasant or unwanted experiences (whereas ถูก is more neutral/formal)<br>- <strong>subject + ได้รับ + (การ) + verb/noun (dâai-ráp):</strong> formal passive specifically for positive, welcome, or official actions (e.g. ได้รับเชิญ, ได้รับรางวัล, ได้รับการอนุมัติ)",
                 "",
                 "everyday",
                 "",
-                "- <strong>ถู (tǔu):</strong> to rub; to scrub; to mop<br>- <strong>ทุก (túk):</strong> every; each",
+                "- <strong>ถู (tǔu):</strong> to rub / to scrub / to mop<br>- <strong>ทุก (túk):</strong> every / each",
                 "top 1k"
             ],
             "guid": "r_Nt)YL5>_",
@@ -60256,6 +60256,72 @@
                 "top 2k"
             ],
             "guid": "z5rm^8ce#b",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to get [verb]ed (everyday spoken passive; almost always unwanted or negative)",
+                "subject + โดน + (agent) + verb",
+                "subject + doon + (agent) + verb",
+                "grammar pattern",
+                "- <strong>Everyday adversative passive:</strong> The default spoken Thai passive for anything unpleasant, annoying, or harmful happening to the subject. Insert an optional agent directly after โดน (โดนหมากัด \"got bitten by a dog\") or omit it when clear/unimportant (โดนปรับ \"got fined\").<br>- <strong>Spoken preference:</strong> Sounds far more natural than ถูก in casual conversation; avoid using it for clearly positive events (use ได้รับ or an active sentence instead).",
+                "Unlike ถูก, โดน can also take a bare noun directly as an action verb to mean getting hit by or exposed to something (โดนฝน \"caught in the rain\", โดนแดด \"hit by sun\") — that non-passive use is on the separate โดน (action verb) card.",
+                "- เมื่อเช้าขับรถเร็วเลยโดนตำรวจปรับ<br>- อย่าเชื่อเขาง่ายๆ เดี๋ยวจะโดนหลอก<br>- เขาโดนแม่ดุเพราะกลับบ้านดึกมาก",
+                "- I drove too fast this morning and got fined by the police.<br>- Don't trust him too easily, or you'll get tricked.<br>- He got scolded by his mom for coming home very late.",
+                "- <strong>subject + ถูก + (agent) + verb (tùuk):</strong> more neutral and formal passive marker, used in news, writing, and neutral passives (whereas โดน is conversational and negative)<br>- <strong>subject + ได้รับ + (การ) + verb/noun (dâai-ráp):</strong> formal passive specifically for positive or welcome actions",
+                "",
+                "everyday",
+                "",
+                "- <strong>โดย (dooi):</strong> by / via (preposition introducing an agent or means)<br>- <strong>โกน (goon):</strong> to shave",
+                "top 1k"
+            ],
+            "guid": "xp#&~!g!FH",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to be [verb]ed / to receive [noun] (formal passive for positive, welcome, or official actions)",
+                "subject + ได้รับ + (การ) + verb/noun",
+                "subject + dâai-ráp + (gaan) + verb/noun",
+                "grammar pattern",
+                "- <strong>Positive / official passive with การ + verb:</strong> Nominalizes a verb with การ (gaan) after ได้รับ to express undergoing a welcome, helpful, or official action — e.g. ได้รับการอนุมัติ (\"to be approved\"), ได้รับการต้อนรับ (\"to be welcomed\"), ได้รับการรักษา (\"to receive treatment\").<br>- <strong>Direct verb or noun:</strong> Certain high-frequency verbs and nouns follow ได้รับ directly without การ, such as ได้รับเชิญ (\"to be invited\"), ได้รับเลือก (\"to be selected/elected\"), ได้รับรางวัล (\"to receive an award\"), and ได้รับบาดเจ็บ (\"to sustain an injury\", neutral/formal news usage).",
+                "Although mostly used for positive or polite outcomes, formal news Thai also uses ได้รับ with neutral/official outcomes like ได้รับบาดเจ็บ (injured) or ได้รับผลกระทบ (affected). In casual speech, Thai often avoids passive altogether and uses an active sentence instead.",
+                "- ใบสมัครของเธอได้รับการอนุมัติแล้ว<br>- เราได้รับเชิญไปงานแต่งงานของเพื่อนเดือนหน้า<br>- โครงการนี้ได้รับรางวัลดีเด่นประจำปี",
+                "- Her application has already been approved.<br>- We were invited to our friend's wedding next month.<br>- This project received the annual excellence award.",
+                "- <strong>subject + ถูก + (agent) + verb (tùuk):</strong> neutral-to-formal passive marker (traditionally adverse, or neutral in news), whereas ได้รับ is polite/formal and mostly positive<br>- <strong>subject + โดน + (agent) + verb (doon):</strong> everyday spoken passive for unwanted or negative experiences<br>- <strong>รับ (ráp):</strong> bare action verb \"to receive / accept / pick up\" in everyday speech, whereas ได้รับ is more formal and builds passive-like expressions",
+                "",
+                "formal",
+                "ได้ (dâai, get / obtain) + รับ (ráp, receive)",
+                "",
+                "top 2k"
+            ],
+            "guid": "j;`/WLKCO(",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to hit / to strike / to touch (making physical contact with a target or surface)<br>- to get hit by / to be exposed to (rain, sun, water, or an external force)<br>- to hit the spot / to resonate with (colloquial, often in โดนใจ)",
+                "โดน",
+                "doon",
+                "action verb",
+                "- <strong>Physical contact / hitting a target:</strong> Used when an object, hand, or shot makes contact with something — e.g. ยิงโดนเป้า (\"shoot and hit the target\") or ระวังอย่าให้โดนแผล (\"be careful not to touch the wound\").<br>- <strong>Being hit by / exposed to a noun:</strong> Followed directly by a noun (no second verb) to mean getting caught in or exposed to something unwanted, such as โดนฝน (\"get caught in the rain\"), โดนแดด (\"be exposed to the sun\"), or โดนน้ำร้อน (\"get splashed by hot water\").<br>- <strong>Hitting the spot (colloquial):</strong> Used casually to mean something really appeals to you or hits home, especially in โดนใจ (doon jai, \"right up one's alley / hits the spot\").",
+                "This verb takes a noun directly (โดนฝน, โดนเป้า); when โดน is followed by a verb (or agent + verb) to mean \"to get [verb]ed\", it functions as the spoken passive pattern on the separate grammar pattern card.",
+                "- ระวังนะ เดี๋ยวแขนจะโดนกระทะร้อน<br>- เมื่อวานลืมเอาร่มไปเลยโดนฝนเปียกหมด<br>- เพลงนี้เนื้อหาโดนใจมาก",
+                "- Be careful, your arm is about to touch the hot pan.<br>- Yesterday I forgot my umbrella, so I got caught in the rain and completely soaked.<br>- The lyrics of this song really hit home.",
+                "- <strong>แตะ (dtɛ̀):</strong> to touch or tap lightly on purpose, whereas โดน is often accidental contact or being struck/exposed<br>- <strong>ตี (dtii):</strong> to deliberately hit or strike with a hand or object, whereas โดน focuses on making contact or being hit<br>- <strong>กระทบ (grà-tóp):</strong> to strike against or impact (more formal/physical or figurative impact)",
+                "",
+                "everyday",
+                "",
+                "- <strong>โดย (dooi):</strong> by / via (preposition)<br>- <strong>โกน (goon):</strong> to shave",
+                "top 1k"
+            ],
+            "guid": "uqmdlm%hB,",
             "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
             "tags": []
         }
