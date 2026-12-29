@@ -1435,7 +1435,7 @@
                 "Also used in the idiom กัดฟัน (gàt fan, literally \"bite one's teeth\" — to grit one's teeth and endure) and casually for teasing/sniping at someone (แซว/กัด).",
                 "- ระวังนะ หมาตัวนั้นอาจจะกัดได้<br>- เมื่อคืนโดนยุงกัดเต็มไปหมดเลย<br>- เขากัดริมฝีปากไว้เพื่อกลั้นน้ำตา",
                 "- Watch out, that dog might bite.<br>- I got bitten by a lot of mosquitoes last night.<br>- He bit his lip to hold back his tears.",
-                "- <strong>เคี้ยว (kíao):</strong> to chew food thoroughly, whereas กัด is the initial bite or snapping with teeth<br>- <strong>ต่อย (dtɔ̀i):</strong> to sting (bees, wasps, scorpions), whereas กัด is used for mosquitoes, ants, dogs, and snakes",
+                "- <strong>เคี้ยว (kíao):</strong> to chew food thoroughly, whereas กัด is the initial bite or snapping with teeth<br>- <strong>ต่อย (dtɔ̀i):</strong> to sting (bees, wasps, scorpions), whereas กัด is used for mosquitoes, ants, dogs, and snakes<br>- <strong>ขบ (kòp):</strong> to crack with the front teeth (seeds, shells), nibble lightly, or clench (teeth/lips), whereas กัด is a general or forceful bite",
                 "",
                 "everyday",
                 "",
@@ -2591,7 +2591,7 @@
                 "",
                 "everyday",
                 "",
-                "- <strong>จอบ (jɔ̀ɔp):</strong> hoe (gardening tool; different vowel)",
+                "- <strong>จอบ (jɔ̀ɔp):</strong> hoe (gardening tool; different vowel)<br>- <strong>ขบ (kòp):</strong> to bite / crack with teeth / clench (initial ข instead of จ)",
                 "top 1k"
             ],
             "guid": "f`M^j,i>JK",
@@ -26836,7 +26836,7 @@
                 "Unlike English \"chew out,\" Thai เคี้ยว is strictly physical chewing — for scolding someone harshly, use ด่า (dàa).",
                 "- ค่อยๆ เคี้ยวให้ละเอียดก่อนกลืนนะ<br>- เนื้อชิ้นนี้เหนียวมาก เคี้ยวแทบไม่เข้า<br>- เขาชอบเคี้ยวหมากฝรั่งเวลาขับรถ",
                 "- Chew slowly and thoroughly before swallowing.<br>- This piece of meat is so tough it's almost impossible to chew.<br>- He likes chewing gum while driving.",
-                "- <strong>กัด (gàt):</strong> \"to bite\" — biting into something once, whereas เคี้ยว is grinding food repeatedly with the teeth.<br>- <strong>กลืน (glʉʉn):</strong> \"to swallow\" — the step after chewing.",
+                "- <strong>กัด (gàt):</strong> \"to bite\" — biting into something once, whereas เคี้ยว is grinding food repeatedly with the teeth.<br>- <strong>กลืน (glʉʉn):</strong> \"to swallow\" — the step after chewing.<br>- <strong>ขบ (kòp):</strong> to crack seeds/shells with the front teeth or clench teeth/lips, rather than grinding food repeatedly",
                 "",
                 "everyday",
                 "",
@@ -38938,7 +38938,7 @@
                 "",
                 "everyday",
                 "",
-                "- <strong>คม (kom):</strong> sharp (mid tone, low-class ค)<br>- <strong>ข่ม (kòm):</strong> to suppress / bully (low tone, ไม้เอก)",
+                "- <strong>คม (kom):</strong> sharp (mid tone, low-class ค)<br>- <strong>ข่ม (kòm):</strong> to suppress / bully (low tone, ไม้เอก)<br>- <strong>ขบ (kòp):</strong> to bite / crack with teeth / clench (low tone, -p final)",
                 "top 2k"
             ],
             "guid": "k}+t{!!|Jb",
@@ -57901,7 +57901,9 @@
             ],
             "guid": "FU5DWb@%Q^",
             "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
-            "tags": []
+            "tags": [
+                "leech"
+            ]
         },
         {
             "__type__": "Note",
@@ -60210,6 +60212,50 @@
                 "top 5k"
             ],
             "guid": "dut|Y-.2Wz",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- to bite / to crack with the teeth (seeds, shells, or light nibbling)<br>- to clench / to press tightly (teeth or lips)<br>- to ponder / to mull over (in compounds like ขบคิด)",
+                "ขบ",
+                "kòp",
+                "action verb",
+                "- <strong>Biting / cracking with teeth:</strong> Used for cracking open seeds or shells with the front teeth (like sunflower or watermelon seeds) or giving a light, playful nip, rather than a full forceful bite.<br>- <strong>Clenching teeth or lips:</strong> Used for pressing the teeth or lips tightly together out of anger, pain, or determination, as in ขบฟัน (clench one's teeth) or ขบริมฝีปาก (bite one's lip).<br>- <strong>Pondering / mulling over:</strong> Used figuratively in compounds like ขบคิด (to think deeply over a problem) and ขบปัญหา (to work through a difficult issue).",
+                "Common collocations include ขบเม็ดแตงโม (crack watermelon seeds), ขบฟัน (clench one's teeth), ขบเขี้ยวเคี้ยวฟัน (grind one's teeth in anger), ขบคิด (ponder), and ขบขัน (amusing / comical).",
+                "- นั่งดูทีวีไปขบเม็ดทานตะวันไปเพลินดี<br>- เขาขบฟันแน่นเพื่อกลั้นความเจ็บ<br>- เรื่องนี้ซับซ้อนมาก ต้องค่อยๆ ขบคิดให้รอบคอบ",
+                "- Sitting and watching TV while cracking sunflower seeds is really relaxing.<br>- He clenched his teeth tightly to hold back the pain.<br>- This issue is very complex; we need to carefully mull it over.",
+                "- <strong>กัด (gàt):</strong> general word for biting into something forcefully or insect/animal bites, whereas ขบ is lighter nibbling, cracking seeds with the front teeth, or clenching<br>- <strong>เคี้ยว (kíao):</strong> to chew food repeatedly with the molars, whereas ขบ is a pinch/crack or clench rather than grinding food",
+                "",
+                "everyday",
+                "",
+                "- <strong>คบ (kóp):</strong> to date / associate with (high tone, low-class ค); also torch<br>- <strong>ขม (kǒm):</strong> bitter in taste (rising tone, -m final)<br>- <strong>จบ (jòp):</strong> to end / finish / graduate (initial จ instead of ข)",
+                "top 5k"
+            ],
+            "guid": "O9{^9GT}~v",
+            "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
+            "tags": []
+        },
+        {
+            "__type__": "Note",
+            "fields": [
+                "- fresh vegetables / raw vegetables (uncooked produce, especially served fresh alongside dishes)",
+                "ผักสด",
+                "pàk sòt",
+                "noun",
+                "- <strong>Fresh / raw produce:</strong> Refers both to freshly harvested, uncooked vegetables sold at markets and to the plate of crisp raw herbs and vegetables (cabbage, cucumber, yardlong beans, basil) served alongside Thai dishes like ส้มตำ, ลาบ, or น้ำพริก.",
+                "In Thai dining, ผักสด is commonly paired with spicy dips (น้ำพริก) or salads (ส้มตำ, ลาบ) to cool the palate; contrast with ผักลวก (blanched vegetables) and ผักดอง (pickled vegetables).",
+                "- ร้านนี้ให้ผักสดกินคู่กับส้มตำฟรี<br>- แม่ไปซื้อผักสดที่ตลาดเช้าทุกวัน<br>- กินน้ำพริกกะปิกับผักสดอร่อยมาก",
+                "- This restaurant gives you free fresh vegetables to eat with papaya salad.<br>- Mom goes to buy fresh vegetables at the morning market every day.<br>- Eating shrimp paste chili dip with fresh raw vegetables is delicious.",
+                "- <strong>ผักใบเขียว (pàk bai kǐao):</strong> leafy green vegetables specifically, whereas ผักสด covers any fresh, uncooked vegetable<br>- <strong>ผักลวก (pàk lûak):</strong> blanched/parboiled vegetables, often served alongside or as an alternative to ผักสด with dips<br>- <strong>ผักดอง (pàk dɔɔng):</strong> pickled vegetables, preserved in brine or vinegar rather than fresh",
+                "",
+                "everyday",
+                "ผัก (pàk, vegetable) + สด (sòt, fresh / raw)",
+                "",
+                "top 2k"
+            ],
+            "guid": "z5rm^8ce#b",
             "note_model_uuid": "50a3cc1c-f9b8-11f0-aa2d-841b77e4b195",
             "tags": []
         }
